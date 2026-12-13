@@ -2,8 +2,11 @@
 (function (global) {
   'use strict';
 
-  function renderCirculatorySvg(container, organs, activeOrganId, onSelect) {
+  function renderCirculatorySvg(container, organs, activeOrganId, onSelect, viewOptions) {
     if (!container) return;
+    var opts = viewOptions || {};
+    var viewMode = opts.viewMode || 'normal';
+    var showLabels = opts.showLabels !== false;
 
     var byId = {};
     organs.forEach(function (o) { byId[o.id] = o; });
@@ -13,8 +16,14 @@
       return o ? (o.order + '. ' + o.name + ' (' + o.latinName + ')') : fallback;
     }
 
+    var svgClasses = ['circulatory-svg'];
+    if (activeOrganId) svgClasses.push('has-selection');
+    if (viewMode === 'fade') svgClasses.push('mode-fade');
+    if (viewMode === 'isolate') svgClasses.push('mode-isolate');
+    if (!showLabels) svgClasses.push('hide-pins');
+
     container.innerHTML = [
-      '<svg class="circulatory-svg' + (activeOrganId ? ' has-selection' : '') + '" viewBox="0 0 360 440" role="img" aria-label="Sơ đồ giải phẫu hệ tuần hoàn gồm 8 cơ quan chính">',
+      '<svg class="' + svgClasses.join(' ') + '" viewBox="0 0 360 440" role="img" aria-label="Sơ đồ giải phẫu hệ tuần hoàn gồm 8 cơ quan chính">',
       '  <defs>',
       '    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="0%">',
       '      <stop offset="0%" stop-color="#2563eb"/>',

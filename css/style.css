@@ -665,3 +665,144 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
 .state-ico.is-err { background: var(--err-bg); color: var(--err); }
 .state-box h3 { margin: 0; font-size: 1.05rem; }
 .state-box p { margin: 0; max-width: 440px; color: var(--muted); font-size: 0.9rem; }
+
+/* MSD Manuals 3D Viewer Inspired Styles (Dark Clinical Stage, Fade/Isolate, Tilt, Related Topics) */
+.viewer-toolbox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.toolbox-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tool-pill {
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tool-pill:hover {
+  border-color: var(--brand);
+  color: var(--brand-dark);
+}
+
+.tool-pill[aria-pressed="true"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.tilt-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0 6px;
+}
+
+.tilt-control input[type="range"] {
+  width: 82px;
+  accent-color: var(--brand);
+}
+
+.viewer-stage-dark {
+  background: radial-gradient(circle at 50% 35%, #16373d 0%, #091a1e 100%);
+  border-color: #1a3f46;
+}
+
+.circulatory-svg.mode-fade .svg-organ {
+  opacity: 0.16;
+}
+
+.circulatory-svg.mode-isolate .svg-organ {
+  opacity: 0.04;
+}
+
+.circulatory-svg.mode-fade .svg-organ.is-active,
+.circulatory-svg.mode-isolate .svg-organ.is-active {
+  opacity: 1;
+}
+
+.circulatory-svg.hide-pins .organ-pin {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.msd-loading-bar {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--brand-dark);
+}
+
+.msd-loading-indeterminate {
+  width: 45%;
+  animation: msdSlide 1.1s ease-in-out infinite alternate;
+}
+
+@keyframes msdSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(120%); }
+}
+
+.related-topics {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.related-title {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topic-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.topic-pill strong {
+  color: var(--brand-dark);
+}

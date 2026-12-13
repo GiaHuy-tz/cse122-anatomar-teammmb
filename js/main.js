@@ -14,6 +14,9 @@
     searchQuery: '',
     masteryFilter: 'all',
     zoom: 1,
+    rotateY: 0,
+    viewMode: 'normal', // normal | fade | isolate (MSD Manuals style)
+    showLabels: true,
     quizIndex: 0,
     quizAnswers: {},
     errorMessage: ''
@@ -120,6 +123,10 @@
 
   function renderLoadingView() {
     els.mainWorkspace.innerHTML = [
+      '<div class="msd-loading-bar" role="status" aria-live="polite">',
+      '  <span>Đang tải mô hình giải phẫu tương tác từ db.json…</span>',
+      '  <div class="progress-track"><div class="progress-fill msd-loading-indeterminate"></div></div>',
+      '</div>',
       '<div class="study-grid" aria-busy="true" aria-label="Đang tải dữ liệu giải phẫu">',
       '  <div class="card card-body">',
       '    <div class="skeleton" style="height:22px;width:45%;margin-bottom:12px"></div>',
@@ -197,11 +204,15 @@
       return;
     }
 
+    var activeSystem = state.systems.find(function (s) { return s.id === state.activeSystemId; });
     var activeOrgan = getActiveOrgan();
     var filteredOrgans = getFilteredOrgans();
     var masteredCount = sysOrgans.filter(function (o) { return o.mastered; }).length;
     var pct = Math.round((masteredCount / sysOrgans.length) * 100);
     var activeNote = activeOrgan ? getNoteForOrgan(activeOrgan.id) : null;
+    var relatedTopics = (activeSystem && activeSystem.relatedTopics) ? activeSystem.relatedTopics : [];
+    var isSkeletal = state.activeSystemId === 'skeletal';
+    var stageTransform = 'perspective(900px) rotateY(' + state.rotateY + 'deg) scale(' + state.zoom + ')';
 
     els.mainWorkspace.innerHTML = [
       '<div class="study-grid">',
@@ -209,19 +220,32 @@
       '    <section class="card" aria-labelledby="svgCardTitle">',
       '      <div class="card-head">',
       '        <div>',
-      '          <h2 class="card-title" id="svgCardTitle">Sơ đồ SVG Hệ tuần hoàn (8 cơ quan)</h2>',
-      '          <p class="card-sub">Bấm hoặc dùng phím Tab + Enter trên sơ đồ để tô sáng cơ quan và xem tooltip</p>',
+      '          <h2 class="card-title" id="svgCardTitle">Mô hình tương tác: ' + escapeHtml(activeSystem ? activeSystem.name : 'Hệ cơ quan') + ' (' + sysOrgans.length + ' cấu trúc)</h2>',
+      '          <p class="card-sub">Bấm hoặc dùng Tab + Enter · Hỗ trợ Làm mờ (Fade), Cô lập (Isolate) &amp; xoay góc nhìn 3D</p>',
       '        </div>',
       '        <div class="svg-zoom-controls">',
-      '          <button type="button" class="icon-btn" id="btnZoomOut" aria-label="Thu nhỏ sơ đồ">−</button>',
-      '          <button type="button" class="icon-btn zoom-reset-btn" id="btnZoomReset" aria-label="Đặt lại tỉ lệ sơ đồ">' + Math.round(state.zoom * 100) + '%</button>',
-      '          <button type="button" class="icon-btn" id="btnZoomIn" aria-label="Phóng to sơ đồ">+</button>',
+      '          <button type="button" class="icon-btn" id="btnZoomOut" aria-label="Thu nhỏ mô hình">−</button>',
+      '          <button type="button" class="icon-btn zoom-reset-btn" id="btnZoomReset" aria-label="Đặt lại góc nhìn">' + Math.round(state.zoom * 100) + '%</button>',
+      '          <button type="button" class="icon-btn" id="btnZoomIn" aria-label="Phóng to mô hình">+</button>',
       '        </div>',
       '      </div>',
       '      <div class="card-body">',
+      '        <!-- Thanh công cụ mô hình chuẩn MSD Manuals -->',
+      '        <div class="viewer-toolbox" role="toolbar" aria-label="Công cụ điều khiển mô hình giải phẫu">',
+      '          <div class="toolbox-group" role="group" aria-label="Chế độ hiển thị cấu trúc">',
+      '            <button type="button" class="tool-pill" data-view-mode="normal" aria-pressed="' + (state.viewMode === 'normal') + '">Toàn cảnh</button>',
+      '            <button type="button" class="tool-pill" data-view-mode="fade" aria-pressed="' + (state.viewMode === 'fade') + '">Làm mờ (Fade)</button>',
+      '            <button type="button" class="tool-pill" data-view-mode="isolate" aria-pressed="' + (state.viewMode === 'isolate') + '">Cô lập (Isolate)</button>',
+      '          </div>',
+      '          <div class="toolbox-group">',
+      '            <button type="button" class="tool-pill" id="btnToggleLabels" aria-pressed="' + state.showLabels + '">' + (state.showLabels ? 'Nhãn: Bật' : 'Nhãn: Tắt') + '</button>',
+      '            <label class="tilt-control" for="tiltSlider"><span>Xoay 3D: ' + state.rotateY + '°</span><input id="tiltSlider" type="range" min="-35" max="35" step="5" value="' + state.rotateY + '" aria-label="Xoay góc nhìn 3D theo trục dọc"></label>',
+      '            <button type="button" class="tool-pill" id="btnResetView">↺ Đặt lại</button>',
+      '          </div>',
+      '        </div>',
       '        <figure class="svg-figure">',
-      '          <div class="svg-stage-wrap">',
-      '            <div class="svg-zoom-inner" id="svgMount" style="transform:scale(' + state.zoom + ')"></div>',
+      '          <div class="svg-stage-wrap viewer-stage-dark">',
+      '            <div class="svg-zoom-inner" id="svgMount" style="transform:' + stageTransform + '"></div>',
       activeOrgan ? [
       '            <aside class="svg-tooltip" role="tooltip" id="organTooltip">',
       '              <div class="svg-tooltip-head">',
@@ -234,13 +258,20 @@
       '            </aside>'
       ].join('') : '',
       '          </div>',
-      '          <figcaption class="svg-legend" aria-label="Chú giải màu mạch máu">',
-      '            <span class="legend-item"><i class="legend-dot" style="background:#dc2626"></i>Máu giàu O₂ (Động mạch / TM phổi)</span>',
-      '            <span class="legend-item"><i class="legend-dot" style="background:#2563eb"></i>Máu nghèo O₂ (Tĩnh mạch / ĐM phổi)</span>',
-      '            <span class="legend-item"><i class="legend-dot" style="background:#d97706"></i>Van tim</span>',
-      '            <span class="legend-item"><i class="legend-dot" style="background:#7c3aed"></i>Mao mạch trao đổi khí</span>',
+      '          <figcaption class="svg-legend" aria-label="Chú giải mô hình">',
+      isSkeletal
+        ? '<span class="legend-item"><i class="legend-dot" style="background:#0284c7"></i>Xương trục (Sọ, Cột sống, Lồng ngực)</span><span class="legend-item"><i class="legend-dot" style="background:#ea580c"></i>Xương phụ (Đai vai, Chi trên, Chậu, Chi dưới)</span><span class="legend-item"><i class="legend-dot" style="background:#38bdf8"></i>Vùng đang tô sáng</span>'
+        : '<span class="legend-item"><i class="legend-dot" style="background:#dc2626"></i>Máu giàu O₂ (Động mạch / TM phổi)</span><span class="legend-item"><i class="legend-dot" style="background:#2563eb"></i>Máu nghèo O₂ (Tĩnh mạch / ĐM phổi)</span><span class="legend-item"><i class="legend-dot" style="background:#d97706"></i>Van tim</span><span class="legend-item"><i class="legend-dot" style="background:#7c3aed"></i>Mao mạch trao đổi khí</span>',
       '          </figcaption>',
       '        </figure>',
+      relatedTopics.length ? [
+      '        <div class="related-topics" aria-label="Trong các chủ đề liên quan">',
+      '          <span class="related-title">Trong các chủ đề liên quan (MSD):</span>',
+      '          <div class="related-list">' + relatedTopics.map(function (t) {
+        return '<span class="topic-pill"><strong>' + escapeHtml(t.tag) + '</strong> · ' + escapeHtml(t.title) + '</span>';
+      }).join('') + '</div>',
+      '        </div>'
+      ].join('') : '',
       '      </div>',
       '    </section>',
 
@@ -328,8 +359,11 @@
       '<article class="card quiz-section" id="quickQuizSection" aria-labelledby="quizSectionTitle"></article>'
     ].join('');
 
-    if (window.AnatomarCirculatorySVG) {
-      window.AnatomarCirculatorySVG.render($('svgMount'), sysOrgans, activeOrgan ? activeOrgan.id : null, selectOrgan);
+    var viewOpts = { viewMode: state.viewMode, showLabels: state.showLabels };
+    if (state.activeSystemId === 'skeletal' && window.AnatomarSkeletalSVG) {
+      window.AnatomarSkeletalSVG.render($('svgMount'), sysOrgans, activeOrgan ? activeOrgan.id : null, selectOrgan, viewOpts);
+    } else if (window.AnatomarCirculatorySVG) {
+      window.AnatomarCirculatorySVG.render($('svgMount'), sysOrgans, activeOrgan ? activeOrgan.id : null, selectOrgan, viewOpts);
     }
 
     bindWorkspaceEvents(activeOrgan, activeNote);
@@ -414,7 +448,43 @@
   function bindWorkspaceEvents(activeOrgan, activeNote) {
     if ($('btnZoomIn')) $('btnZoomIn').addEventListener('click', function () { state.zoom = Math.min(1.4, Number((state.zoom + 0.15).toFixed(2))); renderMainContent(); });
     if ($('btnZoomOut')) $('btnZoomOut').addEventListener('click', function () { state.zoom = Math.max(0.8, Number((state.zoom - 0.15).toFixed(2))); renderMainContent(); });
-    if ($('btnZoomReset')) $('btnZoomReset').addEventListener('click', function () { state.zoom = 1; renderMainContent(); });
+    if ($('btnZoomReset')) $('btnZoomReset').addEventListener('click', function () { state.zoom = 1; state.rotateY = 0; renderMainContent(); });
+
+    document.querySelectorAll('[data-view-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.viewMode = btn.getAttribute('data-view-mode');
+        renderMainContent();
+        announce('Đã chuyển chế độ hiển thị: ' + btn.textContent);
+      });
+    });
+
+    if ($('btnToggleLabels')) {
+      $('btnToggleLabels').addEventListener('click', function () {
+        state.showLabels = !state.showLabels;
+        renderMainContent();
+      });
+    }
+
+    if ($('tiltSlider')) {
+      $('tiltSlider').addEventListener('input', function (e) {
+        state.rotateY = Number(e.target.value);
+        var mount = $('svgMount');
+        if (mount) mount.style.transform = 'perspective(900px) rotateY(' + state.rotateY + 'deg) scale(' + state.zoom + ')';
+        var labelSpan = e.target.previousElementSibling;
+        if (labelSpan) labelSpan.textContent = 'Xoay 3D: ' + state.rotateY + '°';
+      });
+    }
+
+    if ($('btnResetView')) {
+      $('btnResetView').addEventListener('click', function () {
+        state.zoom = 1;
+        state.rotateY = 0;
+        state.viewMode = 'normal';
+        state.showLabels = true;
+        renderMainContent();
+        announce('Đã đặt lại góc nhìn mô hình về mặc định');
+      });
+    }
 
     if ($('organSearchInput')) {
       $('organSearchInput').addEventListener('input', function (e) {
@@ -501,7 +571,18 @@
       state.errorMessage = '';
       state.mode = 'real';
 
-      var qState = new URLSearchParams(window.location.search).get('state');
+      var params = new URLSearchParams(window.location.search);
+      var qSystem = params.get('system');
+      var qOrgan = params.get('organ');
+      var qState = params.get('state');
+      if (qSystem && state.systems.some(function (s) { return s.id === qSystem; })) {
+        state.activeSystemId = qSystem;
+        var firstOrg = getSystemOrgans()[0];
+        state.activeOrganId = firstOrg ? firstOrg.id : null;
+      }
+      if (qOrgan && state.organs.some(function (o) { return o.id === qOrgan; })) {
+        state.activeOrganId = qOrgan;
+      }
       if (qState === 'loading' || qState === 'empty' || qState === 'error') state.mode = qState;
       renderAll();
     } catch (err) {
@@ -549,6 +630,24 @@
     });
   }
 
+  function setupShareButton() {
+    var btn = $('btnShareLink');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var url = new URL(window.location.href);
+      url.searchParams.set('system', state.activeSystemId || 'circulatory');
+      if (state.activeOrganId) url.searchParams.set('organ', state.activeOrganId);
+      var shareText = url.toString();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).catch(function () {});
+      }
+      var original = btn.textContent;
+      btn.textContent = '✓ Đã sao chép link';
+      announce('Đã sao chép liên kết chia sẻ mô hình giải phẫu');
+      setTimeout(function () { btn.textContent = original; }, 1800);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     els.systemChips = $('systemChips');
     els.pageTitle = $('pageTitle');
@@ -559,6 +658,7 @@
     if (!els.mainWorkspace) return;
     setupMobileDrawer();
     setupDemoToolbar();
+    setupShareButton();
     initLoad(false);
   });
 })();

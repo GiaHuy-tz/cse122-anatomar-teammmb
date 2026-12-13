@@ -10,7 +10,12 @@
       "organCount": 8,
       "modelCount": 4,
       "status": "active",
-      "accentColor": "#dc2626"
+      "accentColor": "#dc2626",
+      "relatedTopics": [
+        { "title": "Chu chuyển tim & Tiếng tim T1–T2", "tag": "Sinh lý tim" },
+        { "title": "Tuần hoàn mạch vành & Nhồi máu cơ tim", "tag": "Lâm sàng" },
+        { "title": "Vòng đại tuần hoàn & Tiểu tuần hoàn", "tag": "Giải phẫu Y1" }
+      ]
     },
     {
       "id": "respiratory",
@@ -19,7 +24,7 @@
       "name": "Hệ hô hấp",
       "latinName": "Systema respiratorium",
       "description": "Thực hiện thông khí phổi và trao đổi khí O₂ – CO₂ qua màng phế nang – mao mạch.",
-      "organCount": 6,
+      "organCount": 0,
       "modelCount": 3,
       "status": "active",
       "accentColor": "#0e7c6b"
@@ -28,13 +33,18 @@
       "id": "skeletal",
       "code": "SYS-03",
       "order": 3,
-      "name": "Hệ xương",
+      "name": "Hệ thống xương",
       "latinName": "Systema skeletale",
-      "description": "Khung nâng đỡ cơ thể, bảo vệ nội tạng, tạo huyết tại tủy đỏ và dự trữ canxi – phospho.",
-      "organCount": 8,
+      "description": "Khung nâng đỡ cơ thể gồm 206 xương trưởng thành, bảo vệ nội tạng, tạo huyết tại tủy đỏ và dự trữ canxi – phospho (tham chiếu mô hình MSD Manuals).",
+      "organCount": 6,
       "modelCount": 4,
       "status": "active",
-      "accentColor": "#64748b"
+      "accentColor": "#0284c7",
+      "relatedTopics": [
+        { "title": "Tổng quan về gãy xương & Chấn thương chỉnh hình", "tag": "MSD Lâm sàng" },
+        { "title": "Phân loại xương trục & Xương phụ", "tag": "Giải phẫu Y1" },
+        { "title": "Cấu tạo mô xương đặc, xương xốp & Tủy đỏ", "tag": "Mô học" }
+      ]
     },
     {
       "id": "digestive",
@@ -241,6 +251,114 @@
       "archived": false,
       "svgId": "org-capillaries",
       "tooltipAnchor": { "x": 50, "y": 84 }
+    },
+    {
+      "id": "cranium",
+      "systemId": "skeletal",
+      "order": 1,
+      "name": "Xương sọ",
+      "latinName": "Cranium",
+      "group": "Xương trục (Axial)",
+      "bloodType": "both",
+      "bloodLabel": "22 xương (8 sọ não · 14 sọ mặt)",
+      "location": "Nằm ở đỉnh trục cơ thể, khớp với đốt sống cổ C1 (đốt đội) qua lồi cầu chẩm.",
+      "function": "Tạo hộp xương cứng bảo vệ não bộ, các giác quan (mắt, tai trong, mũi) và nâng đỡ hàm nhai.",
+      "structure": "Gồm khối sọ não (trán, đỉnh, thái dương, chẩm, bướm, sàng) liên kết bằng khớp bất động (đường khớp sọ) và xương hàm dưới là xương duy nhất cử động được.",
+      "clinicalTip": "Mẹo nhớ Y1: Vùng thóp (fontanelles) ở trẻ sơ sinh cho phép hộp sọ giãn nở khi não phát triển; vùng pterion thành mỏng dễ tổn thương ĐM màng não giữa.",
+      "mastered": true,
+      "archived": false,
+      "svgId": "skel-cranium",
+      "tooltipAnchor": { "x": 50, "y": 14 }
+    },
+    {
+      "id": "spine",
+      "systemId": "skeletal",
+      "order": 2,
+      "name": "Cột sống",
+      "latinName": "Columna vertebralis",
+      "group": "Xương trục (Axial)",
+      "bloodType": "both",
+      "bloodLabel": "33–34 đốt sống (7C · 12T · 5L · 5S · 4Co)",
+      "location": "Chạy dọc chính giữa mặt lưng từ nền sọ xuống tới xương cụt.",
+      "function": "Nâng đỡ trọng lượng thân mình, truyền lực xuống khung chậu và bảo vệ tủy sống nằm trong ống sống.",
+      "structure": "Gồm 4 đoạn cong sinh lý hình chữ S (ưỡn cổ, gù ngực, ưỡn thắt lưng, gù cùng) và các đĩa đệm gian đốt sống giúp giảm xóc.",
+      "clinicalTip": "Mẹo nhớ Y1: Nhớ số đốt sống theo giờ ăn: 7h sáng (7 cổ), 12h trưa (12 ngực), 5h chiều (5 thắt lưng).",
+      "mastered": true,
+      "archived": false,
+      "svgId": "skel-spine",
+      "tooltipAnchor": { "x": 50, "y": 42 }
+    },
+    {
+      "id": "thoracic-cage",
+      "systemId": "skeletal",
+      "order": 3,
+      "name": "Lồng ngực & Xương ức",
+      "latinName": "Cavea thoracis & Sternum",
+      "group": "Xương trục (Axial)",
+      "bloodType": "both",
+      "bloodLabel": "12 đôi xương sườn + 1 xương ức",
+      "location": "Bao quanh khoang ngực, phía sau gắn với 12 đốt sống ngực, phía trước nối vào xương ức qua sụn sườn.",
+      "function": "Bảo vệ tim, phổi và các mạch máu lớn; đồng thời giãn nở nhịp nhàng hỗ trợ cơ chế thông khí hô hấp.",
+      "structure": "Gồm 7 đôi sườn thật (gắn trực tiếp xương ức), 3 đôi sườn giả (8–10) và 2 đôi sườn cụt (11–12).",
+      "clinicalTip": "Mẹo nhớ Y1: Góc ức (góc Louis) nằm ngang mức sụn sườn II — mốc giải phẫu quan trọng nhất để đếm khoang liên sườn trên lâm sàng.",
+      "mastered": false,
+      "archived": false,
+      "svgId": "skel-thorax",
+      "tooltipAnchor": { "x": 50, "y": 32 }
+    },
+    {
+      "id": "upper-limb",
+      "systemId": "skeletal",
+      "order": 4,
+      "name": "Đai vai & Chi trên",
+      "latinName": "Cingulum pectorale & Membrum superius",
+      "group": "Xương phụ (Appendicular)",
+      "bloodType": "oxygenated",
+      "bloodLabel": "Đòn, Vai, Cánh tay, Quay–Trụ, Bàn tay",
+      "location": "Gắn vào thân mình phía trên qua khớp ức–đòn, kéo dài từ vai tới các đốt ngón tay.",
+      "function": "Tạo biên độ vận động linh hoạt tối đa giúp cầm nắm, thao tác tinh vi và giữ thăng bằng khi di chuyển.",
+      "structure": "Xương đòn và xương vai tạo đai vai; xương cánh tay khớp với xương quay (phía ngón cái) và xương trụ (phía ngón út).",
+      "clinicalTip": "Mẹo nhớ Y1: Xương đòn là xương dễ gãy nhất khi ngã chống tay; ở tư thế giải phẫu, xương QUAY nằm ngoài (phía ngón cái).",
+      "mastered": false,
+      "archived": false,
+      "svgId": "skel-upper-limb",
+      "tooltipAnchor": { "x": 22, "y": 42 }
+    },
+    {
+      "id": "pelvis",
+      "systemId": "skeletal",
+      "order": 5,
+      "name": "Khung chậu",
+      "latinName": "Cingulum pelvicum (Pelvis)",
+      "group": "Xương phụ (Appendicular)",
+      "bloodType": "both",
+      "bloodLabel": "2 xương chậu + xương cùng – cụt",
+      "location": "Nằm ở đáy thân mình, nối cột sống thắt lưng với hai xương đùi qua ổ cối.",
+      "function": "Truyền trọng lực từ phần trên cơ thể xuống hai chi dưới và bảo vệ các tạng vùng tiểu khung (bàng quang, trực tràng, cơ quan sinh sản).",
+      "structure": "Mỗi xương chậu hợp nhất từ 3 xương thời thơ ấu: xương cánh chậu, xương ngồi và xương mu gặp nhau tại ổ cối.",
+      "clinicalTip": "Mẹo nhớ Y1: Khung chậu nữ rộng hơn, góc dưới mu tù hơn (> 90°) so với nam để thích nghi với quá trình sinh nở.",
+      "mastered": false,
+      "archived": false,
+      "svgId": "skel-pelvis",
+      "tooltipAnchor": { "x": 50, "y": 54 }
+    },
+    {
+      "id": "lower-limb",
+      "systemId": "skeletal",
+      "order": 6,
+      "name": "Xương đùi & Chi dưới",
+      "latinName": "Femur & Membrum inferius",
+      "group": "Xương phụ (Appendicular)",
+      "bloodType": "venous",
+      "bloodLabel": "Đùi, Bánh chè, Chày–Mác, Bàn chân",
+      "location": "Kéo dài từ khớp hông (ổ cối) xuống khớp gối, cổ chân và vòm bàn chân.",
+      "function": "Chịu toàn bộ trọng lượng cơ thể khi đứng và tạo lực đẩy trong vận động đi, chạy, nhảy.",
+      "structure": "Xương đùi là xương dài và chắc khỏe nhất cơ thể; cẳng chân gồm xương chày (chịu lực chính, nằm trong) và xương mác (nằm ngoài).",
+      "clinicalTip": "Mẹo nhớ Y1: Cổ xương đùi là vị trí gãy rất hay gặp ở người cao tuổi loãng xương và có nguy cơ hoại tử chỏm xương đùi do tổn thương mạch nuôi.",
+      "mastered": false,
+      "archived": false,
+      "svgId": "skel-lower-limb",
+      "tooltipAnchor": { "x": 50, "y": 76 }
     }
   ],
   "quizzes": [
@@ -345,6 +463,40 @@
       "correctIndex": 2,
       "explanation": "Mao mạch có thành cực mỏng (1 lớp nội mô + màng đáy) rút ngắn quãng đường khuếch tán, đồng thời tổng tiết diện mạng mao mạch rất lớn khiến vận tốc dòng máu giảm thấp nhất, đủ thời gian trao đổi chất.",
       "memoryTip": "Thành mỏng nhất + Dòng chảy chậm nhất = Trao đổi chất hiệu quả nhất."
+    },
+    {
+      "id": "q7",
+      "systemId": "skeletal",
+      "organId": "spine",
+      "difficulty": "basic",
+      "status": "approved",
+      "question": "Số lượng đốt sống cổ, ngực và thắt lưng ở người trưởng thành bình thường lần lượt là bao nhiêu?",
+      "options": [
+        "5 cổ – 12 ngực – 7 thắt lưng",
+        "7 cổ – 12 ngực – 5 thắt lưng",
+        "7 cổ – 10 ngực – 5 thắt lưng",
+        "8 cổ – 12 ngực – 4 thắt lưng"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cột sống người bình thường có 7 đốt sống cổ (C1–C7), 12 đốt sống ngực (T1–T12) khớp với 12 đôi xương sườn và 5 đốt sống thắt lưng (L1–L5) có thân lớn chịu lực.",
+      "memoryTip": "Mẹo giờ ăn: 7h sáng (7 cổ) – 12h trưa (12 ngực) – 5h chiều (5 thắt lưng)."
+    },
+    {
+      "id": "q8",
+      "systemId": "skeletal",
+      "organId": "thoracic-cage",
+      "difficulty": "intermediate",
+      "status": "approved",
+      "question": "Góc ức (góc Louis) là mốc giải phẫu quan trọng nằm ngang mức đôi xương sườn nào?",
+      "options": [
+        "Đôi xương sườn I",
+        "Đôi xương sườn II",
+        "Đôi xương sườn IV",
+        "Đôi xương sườn V"
+      ],
+      "correctIndex": 1,
+      "explanation": "Góc ức là nơi tiếp giáp giữa cán ức và thân ức, luôn nằm ngang mức sụn sườn II. Bác sĩ dựa vào mốc này để sờ và đếm chính xác khoang liên sườn II ngay bên dưới.",
+      "memoryTip": "Góc Louis = Sườn số 2 → Ngay dưới nó là Khoang liên sườn 2 (ổ nghe van ĐMC & ĐMP)."
     }
   ],
   "flashcards": [

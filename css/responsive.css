@@ -86,3 +86,18 @@
     font-size: 0.88rem;
   }
 }
+
+@media (max-width: 480px) {
+  .viewer-toolbox {
+    padding: 8px;
+  }
+
+  .tilt-control {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .tilt-control input[type="range"] {
+    flex: 1 1 auto;
+  }
+}
