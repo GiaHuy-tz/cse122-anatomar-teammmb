@@ -1,1 +1,0 @@
-# cse122-anatomar-teammmb
