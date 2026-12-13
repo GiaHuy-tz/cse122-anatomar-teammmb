@@ -4,7 +4,7 @@
   "description": "AnatomAR — Website hỗ trợ dạy và học giải phẫu trực quan (CSE122 - Nhóm 03)",
   "private": true,
   "scripts": {
-    "api": "npx json-server --watch data/db.json --port 3000",
+    "api": "npx json-server --watch db.json --port 3000",
     "serve": "npx http-server . -p 5500 -c-1",
     "serve:ps": "powershell -ExecutionPolicy Bypass -File scripts/serve.ps1"
   },

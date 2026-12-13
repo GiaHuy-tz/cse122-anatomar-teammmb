@@ -1,0 +1,5 @@
+# Liên kết thiết kế Figma / Canva — AnatomAR (Nhóm 03)
+# Dán link Figma của nhóm vào dòng dưới khi xuất bản:
+FIGMA_URL=https://www.figma.com/ (đang cập nhật link chính thức của nhóm)
+
+# Bộ mockup HTML & PNG tham chiếu nằm trong gói TASK-02 (Test.zip) và thư mục design/mockups/.

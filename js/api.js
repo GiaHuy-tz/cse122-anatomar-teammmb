@@ -1,9 +1,9 @@
-/* AnatomAR Mock API Client (json-server :3000 + fallback ../data/db.json) */
+/* AnatomAR Mock API Client (json-server :3000 + fallback ../db.json) */
 (function (global) {
   'use strict';
 
   var JSON_SERVER_BASE = 'http://localhost:3000';
-  var STATIC_DB_URL = '../data/db.json';
+  var STATIC_DB_URL = '../db.json';
   var STORAGE_MASTERY_KEY = 'anatomar_mastery_v1';
   var STORAGE_NOTES_KEY = 'anatomar_notes_v1';
 
@@ -76,10 +76,9 @@
     var opts = options || {};
     if (opts.simulateError) {
       await new Promise(function (r) { setTimeout(r, 420); });
-      throw new Error('Không thể kết nối tới Mock API (ERR_MOCK_API_UNAVAILABLE). Hãy kiểm tra json-server hoặc tệp data/db.json.');
+      throw new Error('Không thể kết nối tới Mock API (ERR_MOCK_API_UNAVAILABLE). Hãy kiểm tra json-server hoặc tệp db.json.');
     }
 
-    // 1) Try json-server on localhost:3000 first (only when running over http/https)
     if (window.location.protocol !== 'file:') {
       try {
         var resList = await Promise.all([
@@ -100,17 +99,16 @@
           };
         }
       } catch (err) {
-        // Fallback to static data/db.json
+        // Fallback to static ../db.json
       }
     }
 
-    // 2) Fallback: fetch ../data/db.json directly
     var resp = await fetchWithTimeout(STATIC_DB_URL, { cache: 'no-store' }, 3000);
     if (!resp.ok) {
-      throw new Error('Không tải được tệp data/db.json (HTTP ' + resp.status + ').');
+      throw new Error('Không tải được tệp db.json (HTTP ' + resp.status + ').');
     }
     var db = await resp.json();
-    activeMode = 'data/db.json (mock)';
+    activeMode = 'db.json (mock)';
     return mergeLocalOverrides(db);
   }
 

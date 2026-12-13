@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" role="img" aria-label="Sơ đồ giải phẫu hệ tuần hoàn gồm 8 cơ quan chính">
+  <defs>
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="50%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+  </defs>
+  <path d="M180 18c26 0 42 18 42 42 0 14-7 26-16 34 26 8 56 26 68 58l18 70c4 14-14 22-22 10l-16-46v182c0 22-14 48-34 48h-80c-20 0-34-26-34-48V186l-16 46c-8 12-26 4-22-10l18-70c12-32 42-50 68-58-9-8-16-20-16-34 0-24 16-42 42-42z" fill="#e5f1ee" stroke="#c3dad4" stroke-width="2"/>
+  <path d="M146 76v92M146 232v108M124 98l22 18" fill="none" stroke="#2563eb" stroke-width="13" stroke-linecap="round"/>
+  <path d="M174 166c0-42 4-68 24-68 18 0 26 20 26 52v190" fill="none" stroke="#dc2626" stroke-width="13" stroke-linecap="round"/>
+  <path d="M176 178v-32c0-8 14-14 48-10M176 146c-12-8-34-10-54-6" fill="none" stroke="#3b82f6" stroke-width="9" stroke-linecap="round"/>
+  <path d="M250 184c-18 0-32 4-46 10M250 202c-18-2-32 0-46 4M114 190c14 2 24 4 36 8" fill="none" stroke="#ef4444" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M180 170c-14-18-42-12-44 12-2 28 24 52 46 66 22-14 48-36 44-64-3-24-30-30-46-14z" fill="url(#heartGrad)" stroke="#7f1d1d" stroke-width="2.2"/>
+  <ellipse cx="168" cy="204" rx="8" ry="4.5" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+  <ellipse cx="194" cy="204" rx="8" ry="4.5" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+  <path d="M188 184c12 10 16 24 10 40M195 202c-8 10-14 22-12 36" fill="none" stroke="#ff7a59" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="116" y="336" width="138" height="58" rx="16" fill="rgba(255,255,255,0.75)" stroke="url(#capGrad)" stroke-width="2.5"/>
+</svg>

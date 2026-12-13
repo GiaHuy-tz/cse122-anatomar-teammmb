@@ -5,15 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Học theo hệ cơ quan: Hệ tuần hoàn · AnatomAR</title>
   <meta name="description" content="Học liệu giải phẫu trực quan Hệ tuần hoàn (8 cơ quan chính) dành cho sinh viên y khoa mới học — sơ đồ SVG tô sáng, tooltip vị trí/chức năng và trắc nghiệm nhanh kèm giải thích.">
-  <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="../assets/css/layout.css">
-  <link rel="stylesheet" href="../assets/css/system-view.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Bỏ qua điều hướng, tới nội dung chính</a>
 
   <div class="app-shell">
-    <!-- Sidebar -->
     <aside class="sidebar" id="appSidebar" aria-label="Điều hướng chính AnatomAR">
       <a class="brand-link" href="../index.html">
         <span class="brand-mark" aria-hidden="true">
@@ -30,24 +28,17 @@
       <nav class="nav-group" aria-label="Học tập sinh viên">
         <div class="nav-label">Học tập</div>
         <ul class="nav-list">
-          <li class="nav-item">
-            <a href="../index.html">Trang tổng quan dự án</a>
-          </li>
-          <li class="nav-item">
-            <a href="student-system-view.html" aria-current="page">Học theo hệ cơ quan</a>
-          </li>
-          <li class="nav-item">
-            <a href="#quickQuizSection">Trắc nghiệm nhanh</a>
-          </li>
+          <li class="nav-item"><a href="../index.html">Trang tổng quan dự án</a></li>
+          <li class="nav-item"><a href="student-system-view.html" aria-current="page">Học theo hệ cơ quan</a></li>
+          <li class="nav-item"><a href="#quickQuizSection">Trắc nghiệm nhanh</a></li>
         </ul>
       </nav>
 
       <nav class="nav-group" aria-label="Tài nguyên TASK-01">
         <div class="nav-label">Tài nguyên TASK-01</div>
         <ul class="nav-list">
-          <li class="nav-item">
-            <a href="../data/db.json" target="_blank" rel="noopener">Xem dữ liệu db.json</a>
-          </li>
+          <li class="nav-item"><a href="../db.json" target="_blank" rel="noopener">Xem dữ liệu db.json</a></li>
+          <li class="nav-item"><a href="../assets/organ-svg/circulatory-system.svg" target="_blank" rel="noopener">Xem file SVG gốc</a></li>
         </ul>
       </nav>
 
@@ -64,7 +55,6 @@
 
     <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 
-    <!-- Main Column -->
     <div class="main-col">
       <header class="topbar">
         <div class="topbar-left">
@@ -99,9 +89,8 @@
           </div>
         </div>
 
-        <!-- Thanh kiểm thử nhanh 3 trạng thái (Tải / Rỗng / Lỗi) phục vụ nghiệm thu & quay OBS -->
         <div class="state-toolbar" role="region" aria-label="Chuyển đổi trạng thái kiểm thử">
-          <span style="color:var(--muted);font-weight:600">Kiểm thử trạng thái (TASK-01):</span>
+          <span style="color:var(--muted);font-weight:600">Kiểm thử 3 trạng thái:</span>
           <div class="state-toolbar-group">
             <button type="button" class="state-pill" data-demo-state="real" aria-pressed="true">Dữ liệu thật (db.json)</button>
             <button type="button" class="state-pill" data-demo-state="loading" aria-pressed="false">Đang tải</button>
@@ -110,20 +99,15 @@
           </div>
         </div>
 
-        <!-- Chọn hệ cơ quan -->
         <div class="system-chips" id="systemChips" role="group" aria-label="Danh sách hệ cơ quan"></div>
-
-        <!-- Vùng nội dung chính (SVG + Danh sách 8 cơ quan + Chi tiết + Ghi chú + Quiz) -->
         <div id="mainWorkspace"></div>
-
-        <!-- Vùng thông báo cho trình đọc màn hình (a11y) -->
         <div id="liveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
       </main>
     </div>
   </div>
 
-  <script src="../assets/js/api.js"></script>
-  <script src="../assets/js/circulatory-svg.js"></script>
-  <script src="../assets/js/student-system-view.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/circulatory-svg.js"></script>
+  <script src="../js/main.js"></script>
 </body>
 </html>

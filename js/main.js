@@ -1,9 +1,9 @@
-/* Controller: Trang Học theo hệ cơ quan (Hệ tuần hoàn - 8 cơ quan) */
+/* Main Controller: Trang Học theo hệ cơ quan (Hệ tuần hoàn - 8 cơ quan) */
 (function () {
   'use strict';
 
   var state = {
-    mode: 'real', // real | loading | empty | error
+    mode: 'real',
     dataSource: 'Đang kết nối...',
     systems: [],
     organs: [],
@@ -12,19 +12,16 @@
     activeSystemId: 'circulatory',
     activeOrganId: 'heart',
     searchQuery: '',
-    masteryFilter: 'all', // all | mastered | unmastered
+    masteryFilter: 'all',
     zoom: 1,
     quizIndex: 0,
-    quizFilterByOrgan: false,
-    quizAnswers: {}, // { quizId: selectedOptionIndex }
+    quizAnswers: {},
     errorMessage: ''
   };
 
   var els = {};
 
-  function $(id) {
-    return document.getElementById(id);
-  }
+  function $(id) { return document.getElementById(id); }
 
   function escapeHtml(str) {
     return String(str || '')
@@ -37,9 +34,7 @@
   function announce(msg) {
     if (els.liveRegion) {
       els.liveRegion.textContent = '';
-      setTimeout(function () {
-        els.liveRegion.textContent = msg;
-      }, 30);
+      setTimeout(function () { els.liveRegion.textContent = msg; }, 30);
     }
   }
 
@@ -62,8 +57,7 @@
 
   function getActiveOrgan() {
     var sysOrgans = getSystemOrgans();
-    var found = sysOrgans.find(function (o) { return o.id === state.activeOrganId; });
-    return found || sysOrgans[0] || null;
+    return sysOrgans.find(function (o) { return o.id === state.activeOrganId; }) || sysOrgans[0] || null;
   }
 
   function getNoteForOrgan(organId) {
@@ -71,19 +65,12 @@
   }
 
   function getActiveQuizzes() {
-    var list = state.quizzes.filter(function (q) { return q.systemId === state.activeSystemId; });
-    if (state.quizFilterByOrgan && state.activeOrganId) {
-      var filtered = list.filter(function (q) { return q.organId === state.activeOrganId; });
-      if (filtered.length > 0) return filtered;
-    }
-    return list;
+    return state.quizzes.filter(function (q) { return q.systemId === state.activeSystemId; });
   }
 
   function renderStateToolbar() {
-    var pills = document.querySelectorAll('[data-demo-state]');
-    pills.forEach(function (btn) {
-      var m = btn.getAttribute('data-demo-state');
-      btn.setAttribute('aria-pressed', String(m === state.mode));
+    document.querySelectorAll('[data-demo-state]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-demo-state') === state.mode));
     });
     if (els.sourceBadge) {
       els.sourceBadge.textContent = state.mode === 'error'
@@ -94,10 +81,7 @@
 
   function renderSystemChips() {
     if (!els.systemChips) return;
-    if (!state.systems.length) {
-      els.systemChips.innerHTML = '';
-      return;
-    }
+    if (!state.systems.length) { els.systemChips.innerHTML = ''; return; }
     els.systemChips.innerHTML = state.systems.map(function (sys) {
       var pressed = sys.id === state.activeSystemId;
       return '<button type="button" class="chip" data-system-id="' + escapeHtml(sys.id) + '" aria-pressed="' + pressed + '">' +
@@ -126,9 +110,7 @@
     var masteredCount = sysOrgans.filter(function (o) { return o.mastered; }).length;
     var pct = sysOrgans.length ? Math.round((masteredCount / sysOrgans.length) * 100) : 0;
 
-    if (els.pageTitle) {
-      els.pageTitle.textContent = sys ? sys.name : 'Hệ tuần hoàn';
-    }
+    if (els.pageTitle) els.pageTitle.textContent = sys ? sys.name : 'Hệ tuần hoàn';
     if (els.pageSub) {
       els.pageSub.innerHTML = sys
         ? escapeHtml(sys.latinName) + ' · <strong>' + sysOrgans.length + ' cơ quan chính</strong> · Đã thuộc <strong style="color:var(--brand)">' + masteredCount + '/' + sysOrgans.length + ' (' + pct + '%)</strong>'
@@ -168,21 +150,14 @@
       '      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.2 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.2a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
       '    </div>',
       '    <h3>Không thể tải học liệu từ Mock API</h3>',
-      '    <p>' + escapeHtml(state.errorMessage || 'Kết nối tới db.json bị gián đoạn. Vui lòng kiểm tra máy chủ cục bộ (json-server hoặc Live Server) rồi thử lại.') + '</p>',
-      '    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px">',
-      '      <button type="button" class="btn btn-primary" id="btnRetryLoad">Thử tải lại dữ liệu</button>',
-      '    </div>',
+      '    <p>' + escapeHtml(state.errorMessage || 'Kết nối tới db.json bị gián đoạn. Vui lòng kiểm tra máy chủ cục bộ rồi thử lại.') + '</p>',
+      '    <button type="button" class="btn btn-primary" id="btnRetryLoad">Thử tải lại dữ liệu</button>',
       '  </div>',
       '</section>'
     ].join('');
 
     var retryBtn = $('btnRetryLoad');
-    if (retryBtn) {
-      retryBtn.addEventListener('click', function () {
-        state.mode = 'real';
-        initLoad(false);
-      });
-    }
+    if (retryBtn) retryBtn.addEventListener('click', function () { state.mode = 'real'; initLoad(false); });
   }
 
   function renderEmptySystemView() {
@@ -194,30 +169,24 @@
       '      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 1 5 0"/></svg>',
       '    </div>',
       '    <h3>Chưa có học liệu cho ' + escapeHtml(sys ? sys.name : 'hệ cơ quan này') + '</h3>',
-      '    <p>Trong phạm vi lát cắt dọc TASK-01, dữ liệu đầy đủ 8 cơ quan + sơ đồ SVG + trắc nghiệm nhanh đã sẵn sàng ở <strong>Hệ tuần hoàn</strong>. Các hệ khác sẽ được nhóm bổ sung ở các sprint kế tiếp.</p>',
+      '    <p>Trong phạm vi TASK-01, dữ liệu đầy đủ 8 cơ quan + sơ đồ SVG + trắc nghiệm nhanh đã sẵn sàng ở <strong>Hệ tuần hoàn</strong>.</p>',
       '    <button type="button" class="btn btn-primary" id="btnBackCirculatory">Quay lại Hệ tuần hoàn (8 cơ quan)</button>',
       '  </div>',
       '</section>'
     ].join('');
 
     var backBtn = $('btnBackCirculatory');
-    if (backBtn) {
-      backBtn.addEventListener('click', function () {
-        state.mode = 'real';
-        state.activeSystemId = 'circulatory';
-        state.activeOrganId = 'heart';
-        renderAll();
-      });
-    }
+    if (backBtn) backBtn.addEventListener('click', function () {
+      state.mode = 'real';
+      state.activeSystemId = 'circulatory';
+      state.activeOrganId = 'heart';
+      renderAll();
+    });
   }
 
   function bloodBadgeHtml(organ) {
-    if (organ.bloodType === 'oxygenated') {
-      return '<span class="badge badge-arterial">' + escapeHtml(organ.bloodLabel) + '</span>';
-    }
-    if (organ.bloodType === 'deoxygenated') {
-      return '<span class="badge badge-venous">' + escapeHtml(organ.bloodLabel) + '</span>';
-    }
+    if (organ.bloodType === 'oxygenated') return '<span class="badge badge-arterial">' + escapeHtml(organ.bloodLabel) + '</span>';
+    if (organ.bloodType === 'deoxygenated') return '<span class="badge badge-venous">' + escapeHtml(organ.bloodLabel) + '</span>';
     return '<span class="badge badge-info">' + escapeHtml(organ.bloodLabel) + '</span>';
   }
 
@@ -236,7 +205,6 @@
 
     els.mainWorkspace.innerHTML = [
       '<div class="study-grid">',
-      '  <!-- CỘT TRÁI: SƠ ĐỒ SVG + CHI TIẾT CƠ QUAN -->',
       '  <div class="stack-col">',
       '    <section class="card" aria-labelledby="svgCardTitle">',
       '      <div class="card-head">',
@@ -295,7 +263,6 @@
       ].join('') : '',
       '  </div>',
 
-      '  <!-- CỘT PHẢI: DANH SÁCH 8 CƠ QUAN + GHI CHÚ -->',
       '  <div class="stack-col">',
       '    <section class="card" aria-labelledby="organListTitle">',
       '      <div class="card-head">',
@@ -335,14 +302,14 @@
       '          <h2 class="card-title" id="noteCardTitle">Ghi chú ôn tập cá nhân</h2>',
       '          <p class="card-sub">Dành cho: <strong>' + escapeHtml(activeOrgan ? activeOrgan.name : 'Chưa chọn') + '</strong></p>',
       '        </div>',
-      '        <span class="badge ' + (activeNote ? 'badge-ok' : 'badge-neutral') + '" id="noteStatusBadge">' + (activeNote ? 'Đã lưu' : 'Chưa có ghi chú') + '</span>',
+      '        <span class="badge ' + (activeNote ? 'badge-ok' : 'badge-neutral') + '">' + (activeNote ? 'Đã lưu' : 'Chưa có ghi chú') + '</span>',
       '      </div>',
       '      <div class="card-body">',
       activeNote
-        ? '<label for="noteInput" class="sr-only">Nội dung ghi chú</label><textarea id="noteInput" class="note-textarea" placeholder="Nhập ghi chú về vị trí, chức năng hoặc mốc lâm sàng...">' + escapeHtml(activeNote.content) + '</textarea>' +
+        ? '<label for="noteInput" class="sr-only">Nội dung ghi chú</label><textarea id="noteInput" class="note-textarea">' + escapeHtml(activeNote.content) + '</textarea>' +
           '<div class="note-actions"><button type="button" class="btn btn-ghost btn-sm" id="btnDeleteNote">Xóa ghi chú</button><button type="button" class="btn btn-primary btn-sm" id="btnSaveNote">Lưu ghi chú</button></div>'
         : '<div class="state-box" style="padding:18px 10px" id="noteEmptyBox">' +
-            '<p>Chưa có ghi chú nào cho <strong>' + escapeHtml(activeOrgan ? activeOrgan.name : '') + '</strong>. Thêm ghi chú ngắn để ôn tập trước giờ thực hành giải phẫu.</p>' +
+            '<p>Chưa có ghi chú nào cho <strong>' + escapeHtml(activeOrgan ? activeOrgan.name : '') + '</strong>. Thêm ghi chú ngắn để ôn tập trước giờ thực hành.</p>' +
             '<button type="button" class="btn btn-soft btn-sm" id="btnStartNote">+ Thêm ghi chú mới</button>' +
           '</div>' +
           '<div id="noteEditorWrap" hidden>' +
@@ -354,16 +321,11 @@
       '    </section>',
       '  </div>',
       '</div>',
-
-      '<!-- TRẮC NGHIỆM NHANH KÈM GIẢI THÍCH -->',
       '<section class="card quiz-section" id="quickQuizSection" aria-labelledby="quizSectionTitle"></section>'
     ].join('');
 
-    // Mount SVG
     if (window.AnatomarCirculatorySVG) {
-      window.AnatomarCirculatorySVG.render($('svgMount'), sysOrgans, activeOrgan ? activeOrgan.id : null, function (organId) {
-        selectOrgan(organId);
-      });
+      window.AnatomarCirculatorySVG.render($('svgMount'), sysOrgans, activeOrgan ? activeOrgan.id : null, selectOrgan);
     }
 
     bindWorkspaceEvents(activeOrgan, activeNote);
@@ -382,12 +344,8 @@
 
     var q = quizzes[state.quizIndex];
     var chosen = Object.prototype.hasOwnProperty.call(state.quizAnswers, q.id) ? state.quizAnswers[q.id] : null;
-    var answeredCount = quizzes.filter(function (item) {
-      return Object.prototype.hasOwnProperty.call(state.quizAnswers, item.id);
-    }).length;
-    var correctCount = quizzes.filter(function (item) {
-      return state.quizAnswers[item.id] === item.correctIndex;
-    }).length;
+    var answeredCount = quizzes.filter(function (item) { return Object.prototype.hasOwnProperty.call(state.quizAnswers, item.id); }).length;
+    var correctCount = quizzes.filter(function (item) { return state.quizAnswers[item.id] === item.correctIndex; }).length;
     var relatedOrgan = state.organs.find(function (o) { return o.id === q.organId; });
     var letters = ['A', 'B', 'C', 'D'];
 
@@ -413,8 +371,7 @@
         }
         return '<button type="button" class="' + cls + '" data-quiz-opt="' + idx + '"' + (chosen !== null ? ' disabled' : '') + '>' +
           '<span class="quiz-letter">' + letters[idx] + '</span>' +
-          '<span>' + escapeHtml(opt) + '</span>' +
-          '</button>';
+          '<span>' + escapeHtml(opt) + '</span></button>';
       }).join(''),
       '  </div>',
       chosen !== null ? [
@@ -441,120 +398,58 @@
       });
     });
 
-    var prevBtn = $('btnPrevQuiz');
-    var nextBtn = $('btnNextQuiz');
-    var resetBtn = $('btnResetQuiz');
-    var hlBtn = $('btnHighlightQuizOrgan');
-
-    if (prevBtn) prevBtn.addEventListener('click', function () {
-      if (state.quizIndex > 0) { state.quizIndex--; renderQuizSection(); }
-    });
-    if (nextBtn) nextBtn.addEventListener('click', function () {
-      if (state.quizIndex < quizzes.length - 1) { state.quizIndex++; renderQuizSection(); }
-    });
-    if (resetBtn) resetBtn.addEventListener('click', function () {
-      state.quizAnswers = {};
-      state.quizIndex = 0;
-      renderQuizSection();
-      announce('Đã đặt lại bộ câu hỏi trắc nghiệm');
-    });
-    if (hlBtn && relatedOrgan) hlBtn.addEventListener('click', function () {
+    if ($('btnPrevQuiz')) $('btnPrevQuiz').addEventListener('click', function () { if (state.quizIndex > 0) { state.quizIndex--; renderQuizSection(); } });
+    if ($('btnNextQuiz')) $('btnNextQuiz').addEventListener('click', function () { if (state.quizIndex < quizzes.length - 1) { state.quizIndex++; renderQuizSection(); } });
+    if ($('btnResetQuiz')) $('btnResetQuiz').addEventListener('click', function () { state.quizAnswers = {}; state.quizIndex = 0; renderQuizSection(); });
+    if ($('btnHighlightQuizOrgan') && relatedOrgan) $('btnHighlightQuizOrgan').addEventListener('click', function () {
       selectOrgan(relatedOrgan.id);
-      var svgCard = $('svgCardTitle');
-      if (svgCard) svgCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if ($('svgCardTitle')) $('svgCardTitle').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
 
   function bindWorkspaceEvents(activeOrgan, activeNote) {
-    var zoomIn = $('btnZoomIn');
-    var zoomOut = $('btnZoomOut');
-    var zoomReset = $('btnZoomReset');
+    if ($('btnZoomIn')) $('btnZoomIn').addEventListener('click', function () { state.zoom = Math.min(1.4, Number((state.zoom + 0.15).toFixed(2))); renderMainContent(); });
+    if ($('btnZoomOut')) $('btnZoomOut').addEventListener('click', function () { state.zoom = Math.max(0.8, Number((state.zoom - 0.15).toFixed(2))); renderMainContent(); });
+    if ($('btnZoomReset')) $('btnZoomReset').addEventListener('click', function () { state.zoom = 1; renderMainContent(); });
 
-    if (zoomIn) zoomIn.addEventListener('click', function () {
-      state.zoom = Math.min(1.4, Number((state.zoom + 0.15).toFixed(2)));
-      renderMainContent();
-    });
-    if (zoomOut) zoomOut.addEventListener('click', function () {
-      state.zoom = Math.max(0.8, Number((state.zoom - 0.15).toFixed(2)));
-      renderMainContent();
-    });
-    if (zoomReset) zoomReset.addEventListener('click', function () {
-      state.zoom = 1;
-      renderMainContent();
-    });
-
-    var searchInput = $('organSearchInput');
-    if (searchInput) {
-      searchInput.addEventListener('input', function (e) {
+    if ($('organSearchInput')) {
+      $('organSearchInput').addEventListener('input', function (e) {
         state.searchQuery = e.target.value;
         var pos = e.target.selectionStart;
         renderMainContent();
-        var nextInput = $('organSearchInput');
-        if (nextInput) {
-          nextInput.focus();
-          nextInput.setSelectionRange(pos, pos);
-        }
+        if ($('organSearchInput')) { $('organSearchInput').focus(); $('organSearchInput').setSelectionRange(pos, pos); }
       });
     }
-
-    var filterSelect = $('masteryFilterSelect');
-    if (filterSelect) {
-      filterSelect.addEventListener('change', function (e) {
-        state.masteryFilter = e.target.value;
-        renderMainContent();
-      });
+    if ($('masteryFilterSelect')) {
+      $('masteryFilterSelect').addEventListener('change', function (e) { state.masteryFilter = e.target.value; renderMainContent(); });
     }
-
-    var resetFilterBtn = $('btnResetFilter');
-    if (resetFilterBtn) {
-      resetFilterBtn.addEventListener('click', function () {
-        state.searchQuery = '';
-        state.masteryFilter = 'all';
-        renderMainContent();
-      });
+    if ($('btnResetFilter')) {
+      $('btnResetFilter').addEventListener('click', function () { state.searchQuery = ''; state.masteryFilter = 'all'; renderMainContent(); });
     }
 
     document.querySelectorAll('[data-select-organ]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        selectOrgan(btn.getAttribute('data-select-organ'));
-      });
+      btn.addEventListener('click', function () { selectOrgan(btn.getAttribute('data-select-organ')); });
     });
 
-    var toggleMastered = $('btnToggleMastered');
-    if (toggleMastered && activeOrgan) {
-      toggleMastered.addEventListener('click', async function () {
+    if ($('btnToggleMastered') && activeOrgan) {
+      $('btnToggleMastered').addEventListener('click', async function () {
         activeOrgan.mastered = !activeOrgan.mastered;
         await window.AnatomarAPI.toggleOrganMastered(activeOrgan.id, activeOrgan.mastered);
         renderAll();
-        announce(activeOrgan.mastered ? 'Đã đánh dấu đã thuộc ' + activeOrgan.name : 'Đã bỏ đánh dấu thuộc ' + activeOrgan.name);
       });
     }
 
-    var startNote = $('btnStartNote');
-    var cancelNote = $('btnCancelNote');
-    if (startNote) {
-      startNote.addEventListener('click', function () {
-        var emptyBox = $('noteEmptyBox');
-        var wrap = $('noteEditorWrap');
-        if (emptyBox) emptyBox.hidden = true;
-        if (wrap) {
-          wrap.hidden = false;
-          var ta = $('noteInput');
-          if (ta) ta.focus();
-        }
+    if ($('btnStartNote')) {
+      $('btnStartNote').addEventListener('click', function () {
+        if ($('noteEmptyBox')) $('noteEmptyBox').hidden = true;
+        if ($('noteEditorWrap')) { $('noteEditorWrap').hidden = false; if ($('noteInput')) $('noteInput').focus(); }
       });
     }
-    if (cancelNote) {
-      cancelNote.addEventListener('click', function () {
-        renderMainContent();
-      });
-    }
+    if ($('btnCancelNote')) $('btnCancelNote').addEventListener('click', renderMainContent);
 
-    var saveNote = $('btnSaveNote');
-    if (saveNote && activeOrgan) {
-      saveNote.addEventListener('click', async function () {
-        var ta = $('noteInput');
-        var val = ta ? ta.value : '';
+    if ($('btnSaveNote') && activeOrgan) {
+      $('btnSaveNote').addEventListener('click', async function () {
+        var val = $('noteInput') ? $('noteInput').value : '';
         var saved = await window.AnatomarAPI.saveOrganNote(activeOrgan.id, val, activeNote);
         state.notes = state.notes.filter(function (n) { return n.organId !== activeOrgan.id; });
         if (saved) state.notes.push(saved);
@@ -563,13 +458,11 @@
       });
     }
 
-    var delNote = $('btnDeleteNote');
-    if (delNote && activeOrgan) {
-      delNote.addEventListener('click', async function () {
+    if ($('btnDeleteNote') && activeOrgan) {
+      $('btnDeleteNote').addEventListener('click', async function () {
         await window.AnatomarAPI.saveOrganNote(activeOrgan.id, '', activeNote);
         state.notes = state.notes.filter(function (n) { return n.organId !== activeOrgan.id; });
         renderMainContent();
-        announce('Đã xóa ghi chú cho ' + activeOrgan.name);
       });
     }
   }
@@ -578,32 +471,23 @@
     state.activeOrganId = organId;
     var org = getActiveOrgan();
     renderMainContent();
-    if (org) {
-      announce('Đang chọn cơ quan ' + org.name + ' (' + org.latinName + '). Vị trí: ' + org.location);
-    }
+    if (org) announce('Đang chọn cơ quan ' + org.name + ' (' + org.latinName + ').');
   }
 
   function renderAll() {
     renderStateToolbar();
     renderSystemChips();
     renderHeaderSummary();
-
-    if (state.mode === 'loading') {
-      renderLoadingView();
-    } else if (state.mode === 'error') {
-      renderErrorView();
-    } else {
-      renderMainContent();
-    }
+    if (state.mode === 'loading') renderLoadingView();
+    else if (state.mode === 'error') renderErrorView();
+    else renderMainContent();
   }
 
   async function initLoad(simulateError) {
     state.mode = 'loading';
     renderAll();
-
     try {
       var data = await window.AnatomarAPI.loadDatabase({ simulateError: Boolean(simulateError) });
-      // Brief minimum skeleton visibility so real loading state is perceptible
       await new Promise(function (r) { setTimeout(r, 260); });
       state.systems = data.systems;
       state.organs = data.organs;
@@ -613,11 +497,8 @@
       state.errorMessage = '';
       state.mode = 'real';
 
-      var params = new URLSearchParams(window.location.search);
-      var qState = params.get('state');
-      if (qState === 'loading' || qState === 'empty' || qState === 'error') {
-        state.mode = qState;
-      }
+      var qState = new URLSearchParams(window.location.search).get('state');
+      if (qState === 'loading' || qState === 'empty' || qState === 'error') state.mode = qState;
       renderAll();
     } catch (err) {
       state.errorMessage = err && err.message ? err.message : 'Lỗi tải dữ liệu db.json';
@@ -631,23 +512,18 @@
     var sidebar = $('appSidebar');
     var backdrop = $('sidebarBackdrop');
     if (!btn || !sidebar || !backdrop) return;
-
     function close() {
       sidebar.classList.remove('is-open');
       backdrop.classList.remove('is-open');
       btn.setAttribute('aria-expanded', 'false');
     }
-
     btn.addEventListener('click', function () {
       var open = sidebar.classList.toggle('is-open');
       backdrop.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', String(open));
     });
-
     backdrop.addEventListener('click', close);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') close();
-    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
   function setupDemoToolbar() {
@@ -655,15 +531,10 @@
       btn.addEventListener('click', function () {
         var next = btn.getAttribute('data-demo-state');
         if (next === 'real') {
-          if (!state.organs.length) {
-            initLoad(false);
-          } else {
-            state.mode = 'real';
-            state.activeSystemId = 'circulatory';
-            renderAll();
-          }
+          if (!state.organs.length) initLoad(false);
+          else { state.mode = 'real'; state.activeSystemId = 'circulatory'; renderAll(); }
         } else if (next === 'error') {
-          state.errorMessage = 'Mô phỏng lỗi kết nối Mock API (HTTP 503 - Service Unavailable). Bấm "Thử tải lại dữ liệu" để khôi phục.';
+          state.errorMessage = 'Mô phỏng lỗi kết nối Mock API (HTTP 503). Bấm "Thử tải lại dữ liệu" để khôi phục.';
           state.mode = 'error';
           renderAll();
         } else {
@@ -681,7 +552,7 @@
     els.mainWorkspace = $('mainWorkspace');
     els.liveRegion = $('liveRegion');
     els.sourceBadge = $('dataSourceBadge');
-
+    if (!els.mainWorkspace) return;
     setupMobileDrawer();
     setupDemoToolbar();
     initLoad(false);

@@ -1,0 +1,84 @@
+/* AnatomAR Responsive Stylesheet (Tablet <= 960px, Mobile <= 600px, Small <= 360px) */
+
+@media (max-width: 960px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+  }
+
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 260px;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop.is-open {
+    display: block;
+  }
+
+  .study-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 0 12px;
+  }
+
+  .content {
+    padding: 14px 12px 32px;
+  }
+
+  .card-head,
+  .card-body {
+    padding: 14px;
+  }
+
+  .svg-stage-wrap {
+    min-height: 360px;
+    padding: 8px;
+    flex-direction: column;
+  }
+
+  .svg-tooltip {
+    position: static;
+    max-width: 100%;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .page-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .breadcrumb .hide-xs {
+    display: none;
+  }
+
+  .state-toolbar {
+    padding: 8px 10px;
+  }
+
+  .organ-btn {
+    padding: 9px 10px;
+  }
+
+  .quiz-option {
+    padding: 10px 11px;
+    font-size: 0.88rem;
+  }
+}
