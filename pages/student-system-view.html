@@ -12,6 +12,7 @@
   <a class="skip-link" href="#mainContent">Bỏ qua điều hướng, tới nội dung chính</a>
 
   <div class="app-shell">
+    <!-- SIDEBAR -->
     <aside class="sidebar" id="appSidebar" aria-label="Điều hướng chính AnatomAR">
       <a class="brand-link" href="../index.html">
         <span class="brand-mark" aria-hidden="true">
@@ -26,7 +27,7 @@
       </a>
 
       <nav class="nav-group" aria-label="Học tập sinh viên">
-        <div class="nav-label">Học tập</div>
+        <h2 class="nav-label">Học tập</h2>
         <ul class="nav-list">
           <li class="nav-item"><a href="../index.html">Trang tổng quan dự án</a></li>
           <li class="nav-item"><a href="student-system-view.html" aria-current="page">Học theo hệ cơ quan</a></li>
@@ -34,8 +35,8 @@
         </ul>
       </nav>
 
-      <nav class="nav-group" aria-label="Tài nguyên TASK-01">
-        <div class="nav-label">Tài nguyên TASK-01</div>
+      <nav class="nav-group" aria-label="Tài nguyên dự án">
+        <h2 class="nav-label">Tài nguyên</h2>
         <ul class="nav-list">
           <li class="nav-item"><a href="../db.json" target="_blank" rel="noopener">Xem dữ liệu db.json</a></li>
           <li class="nav-item"><a href="../assets/organ-svg/circulatory-system.svg" target="_blank" rel="noopener">Xem file SVG gốc</a></li>
@@ -46,7 +47,7 @@
         <div class="user-pill">
           <span class="avatar" aria-hidden="true">HH</span>
           <div>
-            <strong style="color:#fff;display:block;font-size:0.86rem">Hoàng Huy (SV3)</strong>
+            <strong class="user-name">Hoàng Huy (SV3)</strong>
             <span>Sinh viên Y1 · K46</span>
           </div>
         </div>
@@ -55,6 +56,7 @@
 
     <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 
+    <!-- MAIN COLUMN -->
     <div class="main-col">
       <header class="topbar">
         <div class="topbar-left">
@@ -64,11 +66,13 @@
             </svg>
           </button>
           <nav class="breadcrumb" aria-label="Đường dẫn">
-            <a href="../index.html" class="hide-xs">AnatomAR</a>
-            <span class="hide-xs" aria-hidden="true">/</span>
-            <span class="hide-xs">Sinh viên</span>
-            <span class="hide-xs" aria-hidden="true">/</span>
-            <strong>Học theo hệ cơ quan</strong>
+            <ol class="breadcrumb-list">
+              <li class="hide-xs"><a href="../index.html">AnatomAR</a></li>
+              <li class="hide-xs" aria-hidden="true">/</li>
+              <li class="hide-xs"><span>Sinh viên</span></li>
+              <li class="hide-xs" aria-hidden="true">/</li>
+              <li aria-current="page"><strong>Học theo hệ cơ quan</strong></li>
+            </ol>
           </nav>
         </div>
 
@@ -78,31 +82,45 @@
       </header>
 
       <main class="content" id="mainContent" tabindex="-1">
-        <div class="page-head">
-          <div>
-            <div class="eyebrow">Học theo hệ cơ quan · Dành cho sinh viên Y1</div>
+        <header class="page-head">
+          <div class="heading-group">
+            <p class="eyebrow">Học theo hệ cơ quan · Dành cho sinh viên Y1</p>
             <h1 class="page-title" id="pageTitle">Hệ tuần hoàn</h1>
             <p class="page-sub" id="pageSub">Đang tải dữ liệu từ db.json...</p>
           </div>
           <div class="page-actions">
             <a class="btn btn-primary" href="#quickQuizSection">Làm trắc nghiệm nhanh</a>
           </div>
-        </div>
+        </header>
 
-        <div class="state-toolbar" role="region" aria-label="Chuyển đổi trạng thái kiểm thử">
-          <span style="color:var(--muted);font-weight:600">Kiểm thử 3 trạng thái:</span>
+        <section class="state-toolbar" aria-label="Chuyển đổi trạng thái kiểm thử">
+          <span class="toolbar-label">Kiểm thử 3 trạng thái:</span>
           <div class="state-toolbar-group">
             <button type="button" class="state-pill" data-demo-state="real" aria-pressed="true">Dữ liệu thật (db.json)</button>
             <button type="button" class="state-pill" data-demo-state="loading" aria-pressed="false">Đang tải</button>
             <button type="button" class="state-pill" data-demo-state="empty" aria-pressed="false">Rỗng</button>
             <button type="button" class="state-pill" data-demo-state="error" aria-pressed="false">Lỗi mạng</button>
           </div>
-        </div>
+        </section>
 
-        <div class="system-chips" id="systemChips" role="group" aria-label="Danh sách hệ cơ quan"></div>
+        <nav class="system-nav" aria-label="Danh sách hệ cơ quan">
+          <div class="system-chips" id="systemChips" role="group" aria-label="Chọn hệ cơ quan"></div>
+        </nav>
+
         <div id="mainWorkspace"></div>
         <div id="liveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
       </main>
+
+      <footer class="app-footer">
+        <div class="footer-inner">
+          <p class="footer-copy">AnatomAR · CSE122 Nhóm 03 — Học liệu Giải phẫu trực quan dành cho sinh viên Y1</p>
+          <nav class="footer-links" aria-label="Liên kết chân trang">
+            <a href="../index.html">Tổng quan</a>
+            <a href="../db.json" target="_blank" rel="noopener">Mock API (db.json)</a>
+            <a href="#mainContent">Về đầu trang</a>
+          </nav>
+        </div>
+      </footer>
     </div>
   </div>
 

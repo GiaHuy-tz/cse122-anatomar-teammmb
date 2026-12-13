@@ -212,54 +212,58 @@
       '          <h2 class="card-title" id="svgCardTitle">Sơ đồ SVG Hệ tuần hoàn (8 cơ quan)</h2>',
       '          <p class="card-sub">Bấm hoặc dùng phím Tab + Enter trên sơ đồ để tô sáng cơ quan và xem tooltip</p>',
       '        </div>',
-      '        <div style="display:flex;align-items:center;gap:6px">',
+      '        <div class="svg-zoom-controls">',
       '          <button type="button" class="icon-btn" id="btnZoomOut" aria-label="Thu nhỏ sơ đồ">−</button>',
-      '          <button type="button" class="icon-btn" id="btnZoomReset" aria-label="Đặt lại tỉ lệ sơ đồ" style="width:auto;padding:0 10px;font-size:0.78rem;font-weight:700">' + Math.round(state.zoom * 100) + '%</button>',
+      '          <button type="button" class="icon-btn zoom-reset-btn" id="btnZoomReset" aria-label="Đặt lại tỉ lệ sơ đồ">' + Math.round(state.zoom * 100) + '%</button>',
       '          <button type="button" class="icon-btn" id="btnZoomIn" aria-label="Phóng to sơ đồ">+</button>',
       '        </div>',
       '      </div>',
       '      <div class="card-body">',
-      '        <div class="svg-stage-wrap">',
-      '          <div class="svg-zoom-inner" id="svgMount" style="transform:scale(' + state.zoom + ')"></div>',
+      '        <figure class="svg-figure">',
+      '          <div class="svg-stage-wrap">',
+      '            <div class="svg-zoom-inner" id="svgMount" style="transform:scale(' + state.zoom + ')"></div>',
       activeOrgan ? [
-      '          <aside class="svg-tooltip" role="tooltip" id="organTooltip" style="right:12px;top:12px">',
-      '            <div class="svg-tooltip-head">',
-      '              <span class="svg-tooltip-title">' + activeOrgan.order + '. ' + escapeHtml(activeOrgan.name) + '</span>',
-      '              <span class="badge ' + (activeOrgan.mastered ? 'badge-ok' : 'badge-warn') + '">' + (activeOrgan.mastered ? 'Đã thuộc' : 'Đang học') + '</span>',
-      '            </div>',
-      '            <div class="svg-tooltip-latin">' + escapeHtml(activeOrgan.latinName) + ' · ' + escapeHtml(activeOrgan.group) + '</div>',
-      '            <p><strong>Vị trí:</strong> ' + escapeHtml(activeOrgan.location) + '</p>',
-      '            <p><strong>Chức năng:</strong> ' + escapeHtml(activeOrgan.function) + '</p>',
-      '          </aside>'
+      '            <aside class="svg-tooltip" role="tooltip" id="organTooltip">',
+      '              <div class="svg-tooltip-head">',
+      '                <span class="svg-tooltip-title">' + activeOrgan.order + '. ' + escapeHtml(activeOrgan.name) + '</span>',
+      '                <span class="badge ' + (activeOrgan.mastered ? 'badge-ok' : 'badge-warn') + '">' + (activeOrgan.mastered ? 'Đã thuộc' : 'Đang học') + '</span>',
+      '              </div>',
+      '              <div class="svg-tooltip-latin">' + escapeHtml(activeOrgan.latinName) + ' · ' + escapeHtml(activeOrgan.group) + '</div>',
+      '              <p><strong>Vị trí:</strong> ' + escapeHtml(activeOrgan.location) + '</p>',
+      '              <p><strong>Chức năng:</strong> ' + escapeHtml(activeOrgan.function) + '</p>',
+      '            </aside>'
       ].join('') : '',
-      '        </div>',
-      '        <div class="svg-legend" aria-label="Chú giải màu mạch máu">',
-      '          <span class="legend-item"><i class="legend-dot" style="background:#dc2626"></i>Máu giàu O₂ (Động mạch / TM phổi)</span>',
-      '          <span class="legend-item"><i class="legend-dot" style="background:#2563eb"></i>Máu nghèo O₂ (Tĩnh mạch / ĐM phổi)</span>',
-      '          <span class="legend-item"><i class="legend-dot" style="background:#d97706"></i>Van tim</span>',
-      '          <span class="legend-item"><i class="legend-dot" style="background:#7c3aed"></i>Mao mạch trao đổi khí</span>',
-      '        </div>',
+      '          </div>',
+      '          <figcaption class="svg-legend" aria-label="Chú giải màu mạch máu">',
+      '            <span class="legend-item"><i class="legend-dot" style="background:#dc2626"></i>Máu giàu O₂ (Động mạch / TM phổi)</span>',
+      '            <span class="legend-item"><i class="legend-dot" style="background:#2563eb"></i>Máu nghèo O₂ (Tĩnh mạch / ĐM phổi)</span>',
+      '            <span class="legend-item"><i class="legend-dot" style="background:#d97706"></i>Van tim</span>',
+      '            <span class="legend-item"><i class="legend-dot" style="background:#7c3aed"></i>Mao mạch trao đổi khí</span>',
+      '          </figcaption>',
+      '        </figure>',
       '      </div>',
       '    </section>',
 
       activeOrgan ? [
-      '    <section class="card" aria-labelledby="organDetailTitle">',
+      '    <article class="card" aria-labelledby="organDetailTitle">',
       '      <div class="card-head">',
       '        <div>',
-      '          <h2 class="card-title" id="organDetailTitle">Chi tiết học liệu: ' + escapeHtml(activeOrgan.name) + ' <span style="font-weight:400;color:var(--muted);font-style:italic">(' + escapeHtml(activeOrgan.latinName) + ')</span></h2>',
-      '          <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">' + bloodBadgeHtml(activeOrgan) + '<span class="badge badge-neutral">' + escapeHtml(activeOrgan.group) + '</span></div>',
+      '          <h2 class="card-title" id="organDetailTitle">Chi tiết học liệu: ' + escapeHtml(activeOrgan.name) + ' <span class="organ-latin-inline">(' + escapeHtml(activeOrgan.latinName) + ')</span></h2>',
+      '          <div class="detail-badges">' + bloodBadgeHtml(activeOrgan) + '<span class="badge badge-neutral">' + escapeHtml(activeOrgan.group) + '</span></div>',
       '        </div>',
       '        <button type="button" class="btn btn-sm ' + (activeOrgan.mastered ? 'btn-soft' : 'btn-primary') + '" id="btnToggleMastered" aria-pressed="' + activeOrgan.mastered + '">',
       activeOrgan.mastered ? '✓ Đã thuộc cơ quan này' : 'Đánh dấu đã thuộc',
       '        </button>',
       '      </div>',
-      '      <div class="card-body detail-grid">',
-      '        <div class="detail-block"><h4>Vị trí giải phẫu</h4><p>' + escapeHtml(activeOrgan.location) + '</p></div>',
-      '        <div class="detail-block"><h4>Chức năng sinh lý</h4><p>' + escapeHtml(activeOrgan.function) + '</p></div>',
-      '        <div class="detail-block"><h4>Cấu tạo trọng tâm (Y1)</h4><p>' + escapeHtml(activeOrgan.structure) + '</p></div>',
-      '        <div class="detail-block detail-tip"><h4>Mẹo ghi nhớ lâm sàng</h4><p>' + escapeHtml(activeOrgan.clinicalTip) + '</p></div>',
+      '      <div class="card-body">',
+      '        <dl class="detail-grid">',
+      '          <div class="detail-block"><dt>Vị trí giải phẫu</dt><dd>' + escapeHtml(activeOrgan.location) + '</dd></div>',
+      '          <div class="detail-block"><dt>Chức năng sinh lý</dt><dd>' + escapeHtml(activeOrgan.function) + '</dd></div>',
+      '          <div class="detail-block"><dt>Cấu tạo trọng tâm (Y1)</dt><dd>' + escapeHtml(activeOrgan.structure) + '</dd></div>',
+      '          <div class="detail-block detail-tip"><dt>Mẹo ghi nhớ lâm sàng</dt><dd>' + escapeHtml(activeOrgan.clinicalTip) + '</dd></div>',
+      '        </dl>',
       '      </div>',
-      '    </section>'
+      '    </article>'
       ].join('') : '',
       '  </div>',
 
@@ -274,7 +278,7 @@
       '        <span class="badge badge-ok">' + sysOrgans.length + ' cơ quan</span>',
       '      </div>',
       '      <div class="card-body">',
-      '        <div class="list-controls">',
+      '        <form class="list-controls" role="search" onsubmit="return false">',
       '          <label for="organSearchInput" class="sr-only">Tìm cơ quan trong hệ tuần hoàn</label>',
       '          <input id="organSearchInput" class="search-input" type="search" placeholder="Tìm cơ quan (vd: Tim, Aorta, Van...)" value="' + escapeHtml(state.searchQuery) + '">',
       '          <label for="masteryFilterSelect" class="sr-only">Lọc theo trạng thái thuộc</label>',
@@ -283,7 +287,7 @@
       '            <option value="mastered"' + (state.masteryFilter === 'mastered' ? ' selected' : '') + '>Đã thuộc</option>',
       '            <option value="unmastered"' + (state.masteryFilter === 'unmastered' ? ' selected' : '') + '>Chưa thuộc</option>',
       '          </select>',
-      '        </div>',
+      '        </form>',
       filteredOrgans.length > 0
         ? '<ul class="organ-list">' + filteredOrgans.map(function (org) {
             var isAct = activeOrgan && org.id === activeOrgan.id;
@@ -292,7 +296,7 @@
               '<span class="badge ' + (org.mastered ? 'badge-ok' : 'badge-neutral') + '">' + (org.mastered ? 'Đã thuộc' : 'Chưa thuộc') + '</span>' +
               '</button></li>';
           }).join('') + '</ul>'
-        : '<div class="state-box" style="padding:22px 12px"><h3>Không tìm thấy cơ quan phù hợp</h3><p>Không có cơ quan nào khớp với từ khóa hoặc bộ lọc hiện tại.</p><button type="button" class="btn btn-soft btn-sm" id="btnResetFilter">Xóa bộ lọc</button></div>',
+        : '<div class="state-box state-box-compact"><h3>Không tìm thấy cơ quan phù hợp</h3><p>Không có cơ quan nào khớp với từ khóa hoặc bộ lọc hiện tại.</p><button type="button" class="btn btn-soft btn-sm" id="btnResetFilter">Xóa bộ lọc</button></div>',
       '      </div>',
       '    </section>',
 
@@ -306,22 +310,22 @@
       '      </div>',
       '      <div class="card-body">',
       activeNote
-        ? '<label for="noteInput" class="sr-only">Nội dung ghi chú</label><textarea id="noteInput" class="note-textarea">' + escapeHtml(activeNote.content) + '</textarea>' +
-          '<div class="note-actions"><button type="button" class="btn btn-ghost btn-sm" id="btnDeleteNote">Xóa ghi chú</button><button type="button" class="btn btn-primary btn-sm" id="btnSaveNote">Lưu ghi chú</button></div>'
-        : '<div class="state-box" style="padding:18px 10px" id="noteEmptyBox">' +
+        ? '<form class="note-form" onsubmit="return false"><label for="noteInput" class="sr-only">Nội dung ghi chú</label><textarea id="noteInput" class="note-textarea">' + escapeHtml(activeNote.content) + '</textarea>' +
+          '<div class="note-actions"><button type="button" class="btn btn-ghost btn-sm" id="btnDeleteNote">Xóa ghi chú</button><button type="button" class="btn btn-primary btn-sm" id="btnSaveNote">Lưu ghi chú</button></div></form>'
+        : '<div class="state-box state-box-compact" id="noteEmptyBox">' +
             '<p>Chưa có ghi chú nào cho <strong>' + escapeHtml(activeOrgan ? activeOrgan.name : '') + '</strong>. Thêm ghi chú ngắn để ôn tập trước giờ thực hành.</p>' +
             '<button type="button" class="btn btn-soft btn-sm" id="btnStartNote">+ Thêm ghi chú mới</button>' +
           '</div>' +
-          '<div id="noteEditorWrap" hidden>' +
+          '<form class="note-form" id="noteEditorWrap" hidden onsubmit="return false">' +
             '<label for="noteInput" class="sr-only">Nội dung ghi chú</label>' +
             '<textarea id="noteInput" class="note-textarea" placeholder="Ví dụ: Mốc nghe van tim, hướng dòng máu, mẹo nhớ..."></textarea>' +
             '<div class="note-actions"><button type="button" class="btn btn-ghost btn-sm" id="btnCancelNote">Hủy</button><button type="button" class="btn btn-primary btn-sm" id="btnSaveNote">Lưu ghi chú</button></div>' +
-          '</div>',
+          '</form>',
       '      </div>',
       '    </section>',
       '  </div>',
       '</div>',
-      '<section class="card quiz-section" id="quickQuizSection" aria-labelledby="quizSectionTitle"></section>'
+      '<article class="card quiz-section" id="quickQuizSection" aria-labelledby="quizSectionTitle"></article>'
     ].join('');
 
     if (window.AnatomarCirculatorySVG) {

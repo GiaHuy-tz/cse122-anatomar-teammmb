@@ -135,12 +135,19 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
 .brand-sub { display: block; font-size: 0.72rem; font-weight: 400; color: #9ec8c0; }
 .nav-group { margin-bottom: 18px; }
 .nav-label {
+  margin: 0;
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #8bb9b0;
   padding: 0 10px 6px;
   font-weight: 600;
+}
+
+.user-name {
+  color: #fff;
+  display: block;
+  font-size: 0.86rem;
 }
 
 .nav-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -197,7 +204,7 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
   z-index: 25;
 }
 
-.main-col { display: flex; flex-direction: column; min-width: 0; }
+.main-col { display: flex; flex-direction: column; min-width: 0; min-height: 100vh; }
 
 .topbar {
   height: var(--topbar-h);
@@ -229,7 +236,10 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
   flex-shrink: 0;
 }
 
-.breadcrumb {
+.breadcrumb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -239,7 +249,36 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.breadcrumb strong { color: var(--ink); }
+.breadcrumb-list strong { color: var(--ink); }
+
+.toolbar-label { color: var(--muted); font-weight: 600; }
+.svg-figure { margin: 0; }
+.svg-zoom-controls { display: flex; align-items: center; gap: 6px; }
+.zoom-reset-btn { width: auto; padding: 0 10px; font-size: 0.78rem; font-weight: 700; }
+.organ-latin-inline { font-weight: 400; color: var(--muted); font-style: italic; }
+.detail-badges { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+.state-box-compact { padding: 20px 12px; }
+
+/* Footer */
+.app-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: 14px 24px;
+}
+.footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.footer-copy { margin: 0; }
+.footer-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 
 .content {
   padding: 20px 24px 40px;
@@ -337,12 +376,12 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
 }
 
 .eyebrow {
+  margin: 0 0 4px;
   font-size: 0.78rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--brand);
-  margin-bottom: 4px;
 }
 
 .page-title { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.75rem); line-height: 1.25; }
@@ -454,6 +493,8 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
 
 .svg-tooltip {
   position: absolute;
+  top: 12px;
+  right: 12px;
   z-index: 10;
   max-width: 260px;
   width: calc(100% - 24px);
@@ -475,13 +516,13 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
 .legend-item { display: inline-flex; align-items: center; gap: 6px; }
 .legend-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 
-/* Organ Detail & List */
-.detail-grid { display: grid; gap: 10px; }
+/* Organ Detail (dl / dt / dd) & List */
+.detail-grid { display: grid; gap: 10px; margin: 0; }
 .detail-block { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); }
-.detail-block h4 { margin: 0 0 4px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--brand-dark); }
-.detail-block p { margin: 0; font-size: 0.9rem; }
+.detail-block dt { margin: 0 0 4px; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--brand-dark); }
+.detail-block dd { margin: 0; font-size: 0.9rem; }
 .detail-tip { background: var(--accent-soft); border-color: #ffd5c8; }
-.detail-tip h4 { color: #b54224; }
+.detail-tip dt { color: #b54224; }
 
 .list-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 .search-input {
