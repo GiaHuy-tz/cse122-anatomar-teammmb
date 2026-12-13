@@ -2,63 +2,99 @@
   "systems": [
     {
       "id": "circulatory",
+      "code": "SYS-01",
+      "order": 1,
       "name": "Hệ tuần hoàn",
       "latinName": "Systema cardiovasculare",
       "description": "Hệ thống vận chuyển máu giàu oxy, chất dinh dưỡng và hormone đến toàn bộ tế bào, đồng thời thu hồi CO₂ và sản phẩm chuyển hóa.",
       "organCount": 8,
       "modelCount": 4,
       "status": "active",
-      "accentColor": "#d94646"
+      "accentColor": "#dc2626"
     },
     {
       "id": "respiratory",
+      "code": "SYS-02",
+      "order": 2,
       "name": "Hệ hô hấp",
       "latinName": "Systema respiratorium",
-      "description": "Trao đổi khí O₂ và CO₂ giữa cơ thể và môi trường (đang cập nhật ở các task tiếp theo).",
-      "organCount": 0,
-      "modelCount": 0,
-      "status": "coming_soon",
+      "description": "Thực hiện thông khí phổi và trao đổi khí O₂ – CO₂ qua màng phế nang – mao mạch.",
+      "organCount": 6,
+      "modelCount": 3,
+      "status": "active",
       "accentColor": "#0e7c6b"
     },
     {
       "id": "skeletal",
+      "code": "SYS-03",
+      "order": 3,
       "name": "Hệ xương",
       "latinName": "Systema skeletale",
-      "description": "Khung nâng đỡ cơ thể và bảo vệ các cơ quan nội tạng (đang cập nhật).",
-      "organCount": 0,
-      "modelCount": 0,
-      "status": "coming_soon",
+      "description": "Khung nâng đỡ cơ thể, bảo vệ nội tạng, tạo huyết tại tủy đỏ và dự trữ canxi – phospho.",
+      "organCount": 8,
+      "modelCount": 4,
+      "status": "active",
       "accentColor": "#64748b"
     },
     {
-      "id": "nervous",
-      "name": "Hệ thần kinh",
-      "latinName": "Systema nervosum",
-      "description": "Điều phối cảm giác, vận động và nhận thức (đang cập nhật).",
-      "organCount": 0,
-      "modelCount": 0,
-      "status": "coming_soon",
-      "accentColor": "#7c3aed"
-    },
-    {
       "id": "digestive",
+      "code": "SYS-04",
+      "order": 4,
       "name": "Hệ tiêu hóa",
       "latinName": "Systema digestorium",
-      "description": "Tiêu hóa thức ăn và hấp thu dưỡng chất (đang cập nhật).",
-      "organCount": 0,
-      "modelCount": 0,
-      "status": "coming_soon",
+      "description": "Tiếp nhận, nghiền nhỏ, tiêu hóa hóa học thức ăn và hấp thu dưỡng chất vào tuần hoàn.",
+      "organCount": 7,
+      "modelCount": 3,
+      "status": "active",
       "accentColor": "#d97706"
     },
     {
+      "id": "nervous",
+      "code": "SYS-05",
+      "order": 5,
+      "name": "Hệ thần kinh",
+      "latinName": "Systema nervosum",
+      "description": "Tiếp nhận kích thích, xử lý thông tin, điều phối vận động và các chức năng nhận thức bậc cao.",
+      "organCount": 6,
+      "modelCount": 3,
+      "status": "active",
+      "accentColor": "#7c3aed"
+    },
+    {
       "id": "urinary",
+      "code": "SYS-06",
+      "order": 6,
       "name": "Hệ bài tiết",
       "latinName": "Systema urinarium",
-      "description": "Lọc máu, cân bằng nước - điện giải và đào thải chất cặn (đang cập nhật).",
-      "organCount": 0,
-      "modelCount": 0,
-      "status": "coming_soon",
+      "description": "Lọc huyết tương tạo nước tiểu, điều hòa cân bằng nước – điện giải và huyết áp.",
+      "organCount": 5,
+      "modelCount": 2,
+      "status": "active",
       "accentColor": "#0284c7"
+    },
+    {
+      "id": "endocrine",
+      "code": "SYS-07",
+      "order": 7,
+      "name": "Hệ nội tiết",
+      "latinName": "Systema endocrinum",
+      "description": "Tiết hormone trực tiếp vào máu nhằm điều hòa chuyển hóa, tăng trưởng và cân bằng nội môi.",
+      "organCount": 6,
+      "modelCount": 2,
+      "status": "coming_soon",
+      "accentColor": "#db2777"
+    },
+    {
+      "id": "muscular",
+      "code": "SYS-08",
+      "order": 8,
+      "name": "Hệ cơ",
+      "latinName": "Systema musculare",
+      "description": "Tạo lực co cơ phục vụ vận động, giữ tư thế và sinh nhiệt cho cơ thể.",
+      "organCount": 7,
+      "modelCount": 2,
+      "status": "coming_soon",
+      "accentColor": "#ea580c"
     }
   ],
   "organs": [
@@ -76,6 +112,7 @@
       "structure": "Gồm 4 buồng (2 tâm nhĩ nhận máu, 2 tâm thất bơm máu), thành cơ tim thất trái dày gấp ~3 lần thất phải để tạo áp lực bơm đi toàn thân.",
       "clinicalTip": "Mẹo nhớ Y1: 'Nhĩ nhận – Thất tống'. Mỏm tim đập ở khoang liên sườn V đường trung đòn trái — mốc quan trọng khi nghe tim lâm sàng.",
       "mastered": true,
+      "archived": false,
       "svgId": "org-heart",
       "tooltipAnchor": { "x": 52, "y": 46 }
     },
@@ -93,6 +130,7 @@
       "structure": "Thành rất dày và giàu sợi đàn hồi (động mạch đàn hồi), giúp chịu áp lực tâm thu và duy trì dòng chảy liên tục trong thì tâm trương.",
       "clinicalTip": "Mẹo nhớ Y1: Quai động mạch chủ tách 3 nhánh lớn theo thứ tự từ phải sang trái: Thân cánh tay đầu → Cảnh chung trái → Dưới đòn trái.",
       "mastered": true,
+      "archived": false,
       "svgId": "org-aorta",
       "tooltipAnchor": { "x": 45, "y": 24 }
     },
@@ -110,6 +148,7 @@
       "structure": "Thành mỏng hơn động mạch cùng cỡ, lòng rộng, áp suất thấp; dòng máu trở về tim nhờ sức hút lồng ngực và bơm cơ xương.",
       "clinicalTip": "Mẹo nhớ Y1: Cả tĩnh mạch chủ trên và dưới đều đổ vào TÂM NHĨ PHẢI — điểm khởi đầu của chặng máu về tim.",
       "mastered": true,
+      "archived": false,
       "svgId": "org-vena-cava",
       "tooltipAnchor": { "x": 31, "y": 33 }
     },
@@ -127,6 +166,7 @@
       "structure": "Thành mỏng hơn động mạch chủ do áp lực vòng tuần hoàn phổi thấp hơn nhiều so với vòng đại tuần hoàn.",
       "clinicalTip": "Mẹo nhớ Y1: Đừng nhầm! 'Động mạch' là mạch ĐI RA KHỎI tim, không phải lúc nào cũng chứa máu đỏ tươi — động mạch phổi chứa máu nghèo O₂.",
       "mastered": false,
+      "archived": false,
       "svgId": "org-pulmonary-artery",
       "tooltipAnchor": { "x": 63, "y": 33 }
     },
@@ -144,6 +184,7 @@
       "structure": "Không có van bên trong lòng mạch, thành mỏng, áp lực thấp nhưng vận chuyển máu đỏ tươi giàu oxy.",
       "clinicalTip": "Mẹo nhớ Y1: Có 4 tĩnh mạch phổi đổ vào TÂM NHĨ TRÁI — đây là ngoại lệ duy nhất sau sinh mà tĩnh mạch mang máu giàu O₂.",
       "mastered": false,
+      "archived": false,
       "svgId": "org-pulmonary-vein",
       "tooltipAnchor": { "x": 75, "y": 46 }
     },
@@ -161,6 +202,7 @@
       "structure": "Các lá van cấu tạo từ mô liên kết bọc nội tâm mạc; van nhĩ–thất có dây chằng gân và cơ nhú giữ không cho lá van lật ngược vào nhĩ.",
       "clinicalTip": "Mẹo nhớ Y1: 'Phải Ba – Trái Hai' (van 3 lá ở tim phải, van 2 lá ở tim trái). Tiếng tim T1 do đóng van nhĩ–thất, T2 do đóng van tổ chim.",
       "mastered": false,
+      "archived": false,
       "svgId": "org-valves",
       "tooltipAnchor": { "x": 50, "y": 53 }
     },
@@ -178,6 +220,7 @@
       "structure": "Gồm động mạch vành phải (RCA) và động mạch vành trái (LCA chia nhánh liên thất trước LAD và nhánh mũ LCx).",
       "clinicalTip": "Mẹo nhớ Y1: Mạch vành tưới máu chủ yếu ở thì TÂM TRƯƠNG khi cơ tim giãn ra. Tắc nhánh LAD gây nhồi máu cơ tim thành trước nặng.",
       "mastered": false,
+      "archived": false,
       "svgId": "org-coronary",
       "tooltipAnchor": { "x": 57, "y": 60 }
     },
@@ -195,6 +238,7 @@
       "structure": "Đường kính siêu nhỏ (~5–10 µm, vừa khít một hồng cầu đi qua), thành chỉ gồm một lớp tế bào nội mô mỏng giúp khuếch tán tối ưu.",
       "clinicalTip": "Mẹo nhớ Y1: Vận tốc máu chậm nhất ở mao mạch (nhờ tổng tiết diện lớn nhất) để có đủ thời gian trao đổi chất với tế bào.",
       "mastered": false,
+      "archived": false,
       "svgId": "org-capillaries",
       "tooltipAnchor": { "x": 50, "y": 84 }
     }
@@ -204,6 +248,8 @@
       "id": "q1",
       "systemId": "circulatory",
       "organId": "heart",
+      "difficulty": "basic",
+      "status": "approved",
       "question": "Vì sao thành cơ của tâm thất trái dày gấp khoảng 3 lần tâm thất phải?",
       "options": [
         "Vì tâm thất trái chứa thể tích máu lớn gấp 3 lần tâm thất phải",
@@ -219,6 +265,8 @@
       "id": "q2",
       "systemId": "circulatory",
       "organId": "pulmonary-artery",
+      "difficulty": "basic",
+      "status": "approved",
       "question": "Mạch máu nào sau đây dẫn máu NGHÈO oxy đi ra khỏi tim?",
       "options": [
         "Động mạch chủ",
@@ -234,6 +282,8 @@
       "id": "q3",
       "systemId": "circulatory",
       "organId": "pulmonary-vein",
+      "difficulty": "basic",
+      "status": "approved",
       "question": "Bốn tĩnh mạch phổi mang máu giàu oxy từ hai phổi đổ trực tiếp vào buồng tim nào?",
       "options": [
         "Tâm nhĩ phải",
@@ -249,6 +299,8 @@
       "id": "q4",
       "systemId": "circulatory",
       "organId": "heart-valves",
+      "difficulty": "intermediate",
+      "status": "approved",
       "question": "Tiếng tim thứ nhất (T1) nghe được bằng ống nghe chủ yếu do sự kiện nào tạo ra?",
       "options": [
         "Đóng van hai lá và van ba lá (van nhĩ–thất) khi bắt đầu tâm thu",
@@ -264,6 +316,8 @@
       "id": "q5",
       "systemId": "circulatory",
       "organId": "coronary-vessels",
+      "difficulty": "intermediate",
+      "status": "approved",
       "question": "Hệ động mạch vành tưới máu nuôi cơ tim mạnh nhất vào thời kỳ nào của chu chuyển tim?",
       "options": [
         "Thì tâm thu đẳng tích",
@@ -279,6 +333,8 @@
       "id": "q6",
       "systemId": "circulatory",
       "organId": "capillaries",
+      "difficulty": "basic",
+      "status": "pending",
       "question": "Đặc điểm cấu tạo nào của mao mạch giúp tối ưu hóa quá trình trao đổi khí và chất dinh dưỡng?",
       "options": [
         "Thành dày có nhiều lớp cơ trơn co bóp mạnh",
@@ -291,12 +347,284 @@
       "memoryTip": "Thành mỏng nhất + Dòng chảy chậm nhất = Trao đổi chất hiệu quả nhất."
     }
   ],
+  "flashcards": [
+    {
+      "id": "fc-1",
+      "systemId": "circulatory",
+      "organId": "heart",
+      "front": "Vị trí mốc nghe mỏm tim trên thành ngực trước?",
+      "back": "Khoang liên sườn V trên đường trung đòn trái (lệch 2/3 sang trái đường giữa).",
+      "latinHint": "Apex cordis",
+      "level": "Y1",
+      "mastered": true
+    },
+    {
+      "id": "fc-2",
+      "systemId": "circulatory",
+      "organId": "aorta",
+      "front": "Ba nhánh lớn tách ra từ quai động mạch chủ (từ phải sang trái)?",
+      "back": "1. Thân động mạch cánh tay đầu · 2. Động mạch cảnh chung trái · 3. Động mạch dưới đòn trái.",
+      "latinHint": "Arcus aortae",
+      "level": "Y1",
+      "mastered": true
+    },
+    {
+      "id": "fc-3",
+      "systemId": "circulatory",
+      "organId": "vena-cava",
+      "front": "Tĩnh mạch chủ trên và tĩnh mạch chủ dưới đổ vào buồng tim nào?",
+      "back": "Đều đổ trực tiếp vào TÂM NHĨ PHẢI, mang máu nghèo oxy từ toàn thân về tim.",
+      "latinHint": "Vena cava superior & inferior",
+      "level": "Y1",
+      "mastered": false
+    },
+    {
+      "id": "fc-4",
+      "systemId": "circulatory",
+      "organId": "pulmonary-artery",
+      "front": "Ngoại lệ về loại máu của Động mạch phổi và Tĩnh mạch phổi?",
+      "back": "Động mạch phổi mang máu NGHÈO O₂ (từ thất phải lên phổi); Tĩnh mạch phổi mang máu GIÀU O₂ (từ phổi về nhĩ trái).",
+      "latinHint": "Arteria & Venae pulmonales",
+      "level": "Y1",
+      "mastered": false
+    },
+    {
+      "id": "fc-5",
+      "systemId": "circulatory",
+      "organId": "heart-valves",
+      "front": "Quy tắc 'Phải Ba – Trái Hai' áp dụng cho cấu trúc nào của tim?",
+      "back": "Van nhĩ–thất: Van ba lá nằm giữa nhĩ phải – thất phải; Van hai lá (van mũ ni) nằm giữa nhĩ trái – thất trái.",
+      "latinHint": "Valva tricuspidalis & mitralis",
+      "level": "Y1",
+      "mastered": false
+    },
+    {
+      "id": "fc-6",
+      "systemId": "circulatory",
+      "organId": "coronary-vessels",
+      "front": "Động mạch vành xuất phát từ đâu và tưới máu chủ yếu vào thì nào?",
+      "back": "Xuất phát ngay từ gốc động mạch chủ (xoang Valsalva) và tưới máu cơ tim chủ yếu ở thì TÂM TRƯƠNG.",
+      "latinHint": "Arteriae coronariae",
+      "level": "Y1",
+      "mastered": false
+    }
+  ],
+  "users": [
+    {
+      "id": "u-sv-01",
+      "code": "SV46001",
+      "fullName": "Nguyễn Minh Kiên",
+      "email": "kien.nm@sv.edu.vn",
+      "role": "student",
+      "className": "Y1 K46A",
+      "status": "active",
+      "memoryRate": 86,
+      "quizAverage": 8.8
+    },
+    {
+      "id": "u-sv-02",
+      "code": "SV46002",
+      "fullName": "Trần Hoàng Huy",
+      "email": "huy.th@sv.edu.vn",
+      "role": "student",
+      "className": "Y1 K46A",
+      "status": "active",
+      "memoryRate": 82,
+      "quizAverage": 8.5
+    },
+    {
+      "id": "u-sv-03",
+      "code": "SV46015",
+      "fullName": "Lê Thảo Vy",
+      "email": "vy.lt@sv.edu.vn",
+      "role": "student",
+      "className": "Y1 K46B",
+      "status": "active",
+      "memoryRate": 64,
+      "quizAverage": 7.0
+    },
+    {
+      "id": "u-gv-01",
+      "code": "GV102",
+      "fullName": "TS. BS. Phạm Quang Minh",
+      "email": "minh.pq@edu.vn",
+      "role": "teacher",
+      "className": "Bộ môn Giải phẫu",
+      "status": "active",
+      "memoryRate": null,
+      "quizAverage": null
+    },
+    {
+      "id": "u-gv-02",
+      "code": "GV108",
+      "fullName": "ThS. BS. Đỗ Lan Anh",
+      "email": "anh.dl@edu.vn",
+      "role": "teacher",
+      "className": "Bộ môn Giải phẫu",
+      "status": "pending",
+      "memoryRate": null,
+      "quizAverage": null
+    },
+    {
+      "id": "u-ad-01",
+      "code": "AD001",
+      "fullName": "Quản trị Hệ thống AnatomAR",
+      "email": "admin@edu.vn",
+      "role": "admin",
+      "className": "Phòng CNTT",
+      "status": "active",
+      "memoryRate": null,
+      "quizAverage": null
+    }
+  ],
   "notes": [
     {
       "id": "note-1",
+      "userId": "u-sv-01",
       "organId": "heart",
-      "content": "Mốc nghe mỏm tim: khoang liên sườn V đường trung đòn trái. Nhớ phân biệt thành thất trái dày hơn thất phải.",
+      "content": "Mốc nghe mỏm tim: khoang liên sườn V đường trung đòn trái. Thành thất trái dày gấp ~3 lần thất phải.",
       "updatedAt": "2026-12-10T09:30:00Z"
+    },
+    {
+      "id": "note-2",
+      "userId": "u-sv-01",
+      "organId": "aorta",
+      "content": "3 nhánh quai ĐMC: Thân cánh tay đầu → Cảnh chung trái → Dưới đòn trái.",
+      "updatedAt": "2026-12-11T14:15:00Z"
+    },
+    {
+      "id": "note-3",
+      "userId": "u-sv-02",
+      "organId": "pulmonary-artery",
+      "content": "Lưu ý dễ sai khi thi: Động mạch phổi chứa máu NGHÈO O₂ đi từ thất phải lên phổi.",
+      "updatedAt": "2026-12-12T08:40:00Z"
+    },
+    {
+      "id": "note-4",
+      "userId": "u-sv-02",
+      "organId": "heart-valves",
+      "content": "Phải Ba (3 lá) – Trái Hai (2 lá). T1 do đóng van nhĩ–thất, T2 do đóng van tổ chim.",
+      "updatedAt": "2026-12-12T10:05:00Z"
+    },
+    {
+      "id": "note-5",
+      "userId": "u-sv-03",
+      "organId": "coronary-vessels",
+      "content": "Mạch vành tưới máu chủ yếu ở thì tâm trương; nhánh LAD cấp máu cho thành trước thất trái.",
+      "updatedAt": "2026-12-13T07:20:00Z"
+    }
+  ],
+  "topicSuggestions": [
+    {
+      "id": "sug-1",
+      "email": "khach.y1@sv.edu.vn",
+      "systemId": "circulatory",
+      "type": "organ",
+      "title": "Bổ sung mô phỏng hệ dẫn truyền điện tim (Nút xoang – Nút nhĩ thất)",
+      "description": "Giúp sinh viên Y1 liên kết giải phẫu tim với điện tâm đồ cơ bản.",
+      "status": "approved",
+      "reviewNote": "Đã duyệt, đưa vào kế hoạch sprint sau.",
+      "createdAt": "2026-12-08T10:00:00Z"
+    },
+    {
+      "id": "sug-2",
+      "email": "hoangnam@sv.edu.vn",
+      "systemId": "respiratory",
+      "type": "svg",
+      "title": "Sơ đồ cây phế quản và phân thùy phổi",
+      "description": "Đề xuất sơ đồ SVG tô sáng 10 phân thùy phổi phải và 8–10 phân thùy phổi trái.",
+      "status": "pending",
+      "reviewNote": "",
+      "createdAt": "2026-12-10T15:20:00Z"
+    },
+    {
+      "id": "sug-3",
+      "email": "linhchi@sv.edu.vn",
+      "systemId": "nervous",
+      "type": "quiz",
+      "title": "Bộ 12 đôi dây thần kinh sọ kèm mẹo ghi nhớ",
+      "description": "Cần thêm trắc nghiệm phân biệt dây cảm giác, vận động và hỗn hợp.",
+      "status": "pending",
+      "reviewNote": "",
+      "createdAt": "2026-12-11T09:45:00Z"
+    },
+    {
+      "id": "sug-4",
+      "email": "test.spam@gmail.com",
+      "systemId": "skeletal",
+      "type": "organ",
+      "title": "Nội dung ngoài chương trình Giải phẫu người",
+      "description": "Đề xuất không thuộc phạm vi môn Giải phẫu cơ sở.",
+      "status": "rejected",
+      "reviewNote": "Từ chối do không thuộc phạm vi học phần Giải phẫu người Y1.",
+      "createdAt": "2026-12-09T11:10:00Z"
+    },
+    {
+      "id": "sug-5",
+      "email": "anhkhoa@sv.edu.vn",
+      "systemId": "digestive",
+      "type": "flashcard",
+      "title": "Thẻ ghi nhớ vòng nối tĩnh mạch cửa – chủ",
+      "description": "Tóm tắt 3 vị trí vòng nối quan trọng trong hội chứng tăng áp lực tĩnh mạch cửa.",
+      "status": "approved",
+      "reviewNote": "Nội dung rất thiết thực cho thực hành lâm sàng.",
+      "createdAt": "2026-12-12T16:30:00Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "noti-1",
+      "userId": "u-sv-01",
+      "category": "study",
+      "title": "Hoàn thành 86% Hệ tuần hoàn",
+      "message": "Bạn đã đánh dấu thuộc 3/8 cơ quan chính. Hãy làm nốt 6 câu trắc nghiệm nhanh nhé!",
+      "read": false,
+      "createdAt": "2026-12-13T08:00:00Z"
+    },
+    {
+      "id": "noti-2",
+      "userId": "u-sv-02",
+      "category": "suggestion",
+      "title": "Đề xuất học liệu đã được duyệt",
+      "message": "Đề xuất 'Hệ dẫn truyền điện tim' đã được Quản trị viên phê duyệt.",
+      "read": false,
+      "createdAt": "2026-12-12T17:45:00Z"
+    },
+    {
+      "id": "noti-3",
+      "userId": "u-sv-03",
+      "category": "study",
+      "title": "Nhắc nhở ôn tập từ Giảng viên",
+      "message": "TS. BS. Phạm Quang Minh nhắc bạn ôn lại phần Van tim và Hệ mạch vành trước buổi kiểm tra.",
+      "read": false,
+      "createdAt": "2026-12-12T14:10:00Z"
+    },
+    {
+      "id": "noti-4",
+      "userId": "u-gv-01",
+      "category": "system",
+      "title": "Có 1 câu hỏi trắc nghiệm chờ duyệt",
+      "message": "Câu hỏi q6 (Hệ mao mạch ngoại vi) đang ở trạng thái chờ duyệt xuất bản.",
+      "read": true,
+      "createdAt": "2026-12-11T19:00:00Z"
+    },
+    {
+      "id": "noti-5",
+      "userId": "u-ad-01",
+      "category": "suggestion",
+      "title": "2 đề xuất học liệu mới đang chờ xử lý",
+      "message": "Kiểm tra danh sách đề xuất từ sinh viên cho Hệ hô hấp và Hệ thần kinh.",
+      "read": true,
+      "createdAt": "2026-12-11T10:30:00Z"
+    },
+    {
+      "id": "noti-6",
+      "userId": "u-sv-01",
+      "category": "system",
+      "title": "Cập nhật cơ sở dữ liệu Mock API TASK-03",
+      "message": "Đã bổ sung đủ 8 entity (systems, organs, quizzes, flashcards, users, notes, topicSuggestions, notifications) chạy với JSON Server.",
+      "read": false,
+      "createdAt": "2026-12-13T09:00:00Z"
     }
   ]
 }

@@ -5,6 +5,8 @@
   "private": true,
   "scripts": {
     "api": "npx json-server --watch db.json --port 3000",
+    "api:v0": "npx json-server@0.17.4 --watch db.json --port 3000",
+    "api:ps": "powershell -ExecutionPolicy Bypass -File scripts/mock-api.ps1",
     "serve": "npx http-server . -p 5500 -c-1",
     "serve:ps": "powershell -ExecutionPolicy Bypass -File scripts/serve.ps1"
   },
@@ -12,9 +14,9 @@
     "cse122",
     "anatomar",
     "anatomy",
-    "svg",
-    "medical-education"
+    "json-server",
+    "mock-api"
   ],
-  "author": "Hoàng Huy (SV3) - Nhóm 03 CSE122",
+  "author": "Nhóm 03 CSE122 (Hoàng Huy, Kiên)",
   "license": "MIT"
 }
