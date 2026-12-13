@@ -1,0 +1,302 @@
+{
+  "systems": [
+    {
+      "id": "circulatory",
+      "name": "Hệ tuần hoàn",
+      "latinName": "Systema cardiovasculare",
+      "description": "Hệ thống vận chuyển máu giàu oxy, chất dinh dưỡng và hormone đến toàn bộ tế bào, đồng thời thu hồi CO₂ và sản phẩm chuyển hóa.",
+      "organCount": 8,
+      "modelCount": 4,
+      "status": "active",
+      "accentColor": "#d94646"
+    },
+    {
+      "id": "respiratory",
+      "name": "Hệ hô hấp",
+      "latinName": "Systema respiratorium",
+      "description": "Trao đổi khí O₂ và CO₂ giữa cơ thể và môi trường (đang cập nhật ở các task tiếp theo).",
+      "organCount": 0,
+      "modelCount": 0,
+      "status": "coming_soon",
+      "accentColor": "#0e7c6b"
+    },
+    {
+      "id": "skeletal",
+      "name": "Hệ xương",
+      "latinName": "Systema skeletale",
+      "description": "Khung nâng đỡ cơ thể và bảo vệ các cơ quan nội tạng (đang cập nhật).",
+      "organCount": 0,
+      "modelCount": 0,
+      "status": "coming_soon",
+      "accentColor": "#64748b"
+    },
+    {
+      "id": "nervous",
+      "name": "Hệ thần kinh",
+      "latinName": "Systema nervosum",
+      "description": "Điều phối cảm giác, vận động và nhận thức (đang cập nhật).",
+      "organCount": 0,
+      "modelCount": 0,
+      "status": "coming_soon",
+      "accentColor": "#7c3aed"
+    },
+    {
+      "id": "digestive",
+      "name": "Hệ tiêu hóa",
+      "latinName": "Systema digestorium",
+      "description": "Tiêu hóa thức ăn và hấp thu dưỡng chất (đang cập nhật).",
+      "organCount": 0,
+      "modelCount": 0,
+      "status": "coming_soon",
+      "accentColor": "#d97706"
+    },
+    {
+      "id": "urinary",
+      "name": "Hệ bài tiết",
+      "latinName": "Systema urinarium",
+      "description": "Lọc máu, cân bằng nước - điện giải và đào thải chất cặn (đang cập nhật).",
+      "organCount": 0,
+      "modelCount": 0,
+      "status": "coming_soon",
+      "accentColor": "#0284c7"
+    }
+  ],
+  "organs": [
+    {
+      "id": "heart",
+      "systemId": "circulatory",
+      "order": 1,
+      "name": "Tim",
+      "latinName": "Cor",
+      "group": "Trung tâm bơm máu",
+      "bloodType": "both",
+      "bloodLabel": "2 nửa: Phải (nghèo O₂) · Trái (giàu O₂)",
+      "location": "Nằm trong trung thất giữa của lồng ngực, giữa hai phổi, lệch khoảng 2/3 sang trái đường giữa, tựa trên cơ hoành.",
+      "function": "Hoạt động như một máy bơm cơ học kép đẩy máu liên tục vào vòng đại tuần hoàn (nuôi cơ thể) và vòng tiểu tuần hoàn (lên phổi trao đổi khí), nhịp sinh lý 60–100 lần/phút.",
+      "structure": "Gồm 4 buồng (2 tâm nhĩ nhận máu, 2 tâm thất bơm máu), thành cơ tim thất trái dày gấp ~3 lần thất phải để tạo áp lực bơm đi toàn thân.",
+      "clinicalTip": "Mẹo nhớ Y1: 'Nhĩ nhận – Thất tống'. Mỏm tim đập ở khoang liên sườn V đường trung đòn trái — mốc quan trọng khi nghe tim lâm sàng.",
+      "mastered": true,
+      "svgId": "org-heart",
+      "tooltipAnchor": { "x": 52, "y": 46 }
+    },
+    {
+      "id": "aorta",
+      "systemId": "circulatory",
+      "order": 2,
+      "name": "Động mạch chủ",
+      "latinName": "Aorta",
+      "group": "Đại tuần hoàn",
+      "bloodType": "oxygenated",
+      "bloodLabel": "Máu giàu O₂ (đỏ tươi)",
+      "location": "Xuất phát từ tâm thất trái, đi lên tạo quai động mạch chủ vòng qua cuống phổi trái rồi chạy dọc xuống trước cột sống ngực và bụng.",
+      "function": "Là động mạch lớn nhất cơ thể, dẫn máu giàu oxy áp suất cao từ thất trái phân nhánh đến não, chi trên, nội tạng và chi dưới.",
+      "structure": "Thành rất dày và giàu sợi đàn hồi (động mạch đàn hồi), giúp chịu áp lực tâm thu và duy trì dòng chảy liên tục trong thì tâm trương.",
+      "clinicalTip": "Mẹo nhớ Y1: Quai động mạch chủ tách 3 nhánh lớn theo thứ tự từ phải sang trái: Thân cánh tay đầu → Cảnh chung trái → Dưới đòn trái.",
+      "mastered": true,
+      "svgId": "org-aorta",
+      "tooltipAnchor": { "x": 45, "y": 24 }
+    },
+    {
+      "id": "vena-cava",
+      "systemId": "circulatory",
+      "order": 3,
+      "name": "Tĩnh mạch chủ trên & dưới",
+      "latinName": "Vena cava superior & inferior",
+      "group": "Đại tuần hoàn",
+      "bloodType": "deoxygenated",
+      "bloodLabel": "Máu nghèo O₂ (đỏ thẫm)",
+      "location": "Chạy dọc bên phải cột sống và đổ trực tiếp vào mặt trên và mặt dưới của tâm nhĩ phải.",
+      "function": "Thu hồi toàn bộ máu tĩnh mạch nghèo oxy từ đầu, cổ, chi trên (tĩnh mạch chủ trên) và thân mình, chi dưới (tĩnh mạch chủ dưới) đưa về tim phải.",
+      "structure": "Thành mỏng hơn động mạch cùng cỡ, lòng rộng, áp suất thấp; dòng máu trở về tim nhờ sức hút lồng ngực và bơm cơ xương.",
+      "clinicalTip": "Mẹo nhớ Y1: Cả tĩnh mạch chủ trên và dưới đều đổ vào TÂM NHĨ PHẢI — điểm khởi đầu của chặng máu về tim.",
+      "mastered": true,
+      "svgId": "org-vena-cava",
+      "tooltipAnchor": { "x": 31, "y": 33 }
+    },
+    {
+      "id": "pulmonary-artery",
+      "systemId": "circulatory",
+      "order": 4,
+      "name": "Động mạch phổi",
+      "latinName": "Truncus & Arteria pulmonalis",
+      "group": "Tiểu tuần hoàn",
+      "bloodType": "deoxygenated",
+      "bloodLabel": "Máu nghèo O₂ (ngoại lệ động mạch)",
+      "location": "Xuất phát từ tâm thất phải, chạy chếch lên trên sang trái rồi chia đôi thành động mạch phổi phải và trái đi vào rốn phổi.",
+      "function": "Đưa máu nghèo oxy, giàu CO₂ từ tâm thất phải lên hai phổi để thực hiện trao đổi khí tại phế nang.",
+      "structure": "Thành mỏng hơn động mạch chủ do áp lực vòng tuần hoàn phổi thấp hơn nhiều so với vòng đại tuần hoàn.",
+      "clinicalTip": "Mẹo nhớ Y1: Đừng nhầm! 'Động mạch' là mạch ĐI RA KHỎI tim, không phải lúc nào cũng chứa máu đỏ tươi — động mạch phổi chứa máu nghèo O₂.",
+      "mastered": false,
+      "svgId": "org-pulmonary-artery",
+      "tooltipAnchor": { "x": 63, "y": 33 }
+    },
+    {
+      "id": "pulmonary-vein",
+      "systemId": "circulatory",
+      "order": 5,
+      "name": "Tĩnh mạch phổi",
+      "latinName": "Venae pulmonales",
+      "group": "Tiểu tuần hoàn",
+      "bloodType": "oxygenated",
+      "bloodLabel": "Máu giàu O₂ (ngoại lệ tĩnh mạch)",
+      "location": "Gồm 4 nhánh (2 bên phải, 2 bên trái) xuất phát từ rốn phổi chạy ngang vào mặt sau tâm nhĩ trái.",
+      "function": "Vận chuyển máu vừa được bão hòa oxy từ phổi trở về tâm nhĩ trái để chuẩn bị bơm đi nuôi toàn thân.",
+      "structure": "Không có van bên trong lòng mạch, thành mỏng, áp lực thấp nhưng vận chuyển máu đỏ tươi giàu oxy.",
+      "clinicalTip": "Mẹo nhớ Y1: Có 4 tĩnh mạch phổi đổ vào TÂM NHĨ TRÁI — đây là ngoại lệ duy nhất sau sinh mà tĩnh mạch mang máu giàu O₂.",
+      "mastered": false,
+      "svgId": "org-pulmonary-vein",
+      "tooltipAnchor": { "x": 75, "y": 46 }
+    },
+    {
+      "id": "heart-valves",
+      "systemId": "circulatory",
+      "order": 6,
+      "name": "Hệ thống van tim",
+      "latinName": "Valvae cordis",
+      "group": "Điều hướng dòng máu",
+      "bloodType": "both",
+      "bloodLabel": "Đảm bảo dòng chảy 1 chiều",
+      "location": "Nằm tại lỗ nhĩ–thất (van hai lá bên trái, van ba lá bên phải) và lỗ động mạch (van động mạch chủ, van động mạch phổi).",
+      "function": "Mở ra khi máu chảy xuôi chiều và đóng kín khi có áp lực ngược, ngăn tuyệt đối máu trào ngược giữa các buồng tim và đại động mạch.",
+      "structure": "Các lá van cấu tạo từ mô liên kết bọc nội tâm mạc; van nhĩ–thất có dây chằng gân và cơ nhú giữ không cho lá van lật ngược vào nhĩ.",
+      "clinicalTip": "Mẹo nhớ Y1: 'Phải Ba – Trái Hai' (van 3 lá ở tim phải, van 2 lá ở tim trái). Tiếng tim T1 do đóng van nhĩ–thất, T2 do đóng van tổ chim.",
+      "mastered": false,
+      "svgId": "org-valves",
+      "tooltipAnchor": { "x": 50, "y": 53 }
+    },
+    {
+      "id": "coronary-vessels",
+      "systemId": "circulatory",
+      "order": 7,
+      "name": "Hệ mạch vành",
+      "latinName": "Arteriae coronariae",
+      "group": "Tuần hoàn nuôi tim",
+      "bloodType": "oxygenated",
+      "bloodLabel": "Máu giàu O₂ nuôi cơ tim",
+      "location": "Xuất phát ngay từ gốc động mạch chủ (xoang Valsalva), ôm quanh bề mặt ngoài tim trong rãnh vành và rãnh gian thất.",
+      "function": "Cung cấp oxy và năng lượng trực tiếp cho chính khối cơ tim hoạt động không ngừng nghỉ suốt đời.",
+      "structure": "Gồm động mạch vành phải (RCA) và động mạch vành trái (LCA chia nhánh liên thất trước LAD và nhánh mũ LCx).",
+      "clinicalTip": "Mẹo nhớ Y1: Mạch vành tưới máu chủ yếu ở thì TÂM TRƯƠNG khi cơ tim giãn ra. Tắc nhánh LAD gây nhồi máu cơ tim thành trước nặng.",
+      "mastered": false,
+      "svgId": "org-coronary",
+      "tooltipAnchor": { "x": 57, "y": 60 }
+    },
+    {
+      "id": "capillaries",
+      "systemId": "circulatory",
+      "order": 8,
+      "name": "Hệ mao mạch ngoại vi",
+      "latinName": "Vasa capillaria",
+      "group": "Trao đổi chất",
+      "bloodType": "both",
+      "bloodLabel": "Chuyển giao O₂ ↔ CO₂ tại mô",
+      "location": "Phân bố dày đặc thành mạng lưới vi thể len lỏi giữa các tế bào ở hầu hết các mô và cơ quan trong cơ thể.",
+      "function": "Là nơi diễn ra sự trao đổi trực tiếp O₂, glucose, hormone từ máu vào dịch kẽ và thu nhận CO₂, chất thải từ tế bào vào tĩnh mạch.",
+      "structure": "Đường kính siêu nhỏ (~5–10 µm, vừa khít một hồng cầu đi qua), thành chỉ gồm một lớp tế bào nội mô mỏng giúp khuếch tán tối ưu.",
+      "clinicalTip": "Mẹo nhớ Y1: Vận tốc máu chậm nhất ở mao mạch (nhờ tổng tiết diện lớn nhất) để có đủ thời gian trao đổi chất với tế bào.",
+      "mastered": false,
+      "svgId": "org-capillaries",
+      "tooltipAnchor": { "x": 50, "y": 84 }
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "q1",
+      "systemId": "circulatory",
+      "organId": "heart",
+      "question": "Vì sao thành cơ của tâm thất trái dày gấp khoảng 3 lần tâm thất phải?",
+      "options": [
+        "Vì tâm thất trái chứa thể tích máu lớn gấp 3 lần tâm thất phải",
+        "Vì tâm thất trái phải tạo áp lực cao để bơm máu đi toàn bộ vòng đại tuần hoàn",
+        "Vì tâm thất trái nhận trực tiếp máu từ tĩnh mạch chủ dưới",
+        "Vì tâm thất trái đập với tần số nhanh hơn tâm thất phải"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thể tích máu mỗi nhát bóp của hai thất là tương đương nhau, nhưng thất trái phải thắng sức cản lớn của toàn bộ hệ động mạch ngoại vi (vòng đại tuần hoàn), còn thất phải chỉ bơm máu lên hai phổi ở ngay gần tim.",
+      "memoryTip": "Đường đi càng xa → áp lực càng lớn → thành cơ càng dày (Thất trái > Thất phải > Tâm nhĩ)."
+    },
+    {
+      "id": "q2",
+      "systemId": "circulatory",
+      "organId": "pulmonary-artery",
+      "question": "Mạch máu nào sau đây dẫn máu NGHÈO oxy đi ra khỏi tim?",
+      "options": [
+        "Động mạch chủ",
+        "Tĩnh mạch phổi",
+        "Động mạch phổi",
+        "Động mạch vành trái"
+      ],
+      "correctIndex": 2,
+      "explanation": "Động mạch phổi xuất phát từ tâm thất phải và đưa máu nghèo O₂, giàu CO₂ lên phổi để trao đổi khí. Quy tắc giải phẫu: động mạch là mạch dẫn máu RỜI KHỎI tim.",
+      "memoryTip": "Nhớ quy tắc hướng chảy: Động mạch = Đi ra khỏi tim; Tĩnh mạch = Trở về tim."
+    },
+    {
+      "id": "q3",
+      "systemId": "circulatory",
+      "organId": "pulmonary-vein",
+      "question": "Bốn tĩnh mạch phổi mang máu giàu oxy từ hai phổi đổ trực tiếp vào buồng tim nào?",
+      "options": [
+        "Tâm nhĩ phải",
+        "Tâm thất phải",
+        "Tâm nhĩ trái",
+        "Tâm thất trái"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sau khi trao đổi khí tại phế nang, máu đỏ tươi theo 4 tĩnh mạch phổi (2 phải, 2 trái) trở về tâm nhĩ trái, sau đó qua van hai lá xuống tâm thất trái.",
+      "memoryTip": "Máu về tim luôn vào TÂM NHĨ trước: Nghèo O₂ → Nhĩ phải; Giàu O₂ → Nhĩ trái."
+    },
+    {
+      "id": "q4",
+      "systemId": "circulatory",
+      "organId": "heart-valves",
+      "question": "Tiếng tim thứ nhất (T1) nghe được bằng ống nghe chủ yếu do sự kiện nào tạo ra?",
+      "options": [
+        "Đóng van hai lá và van ba lá (van nhĩ–thất) khi bắt đầu tâm thu",
+        "Đóng van động mạch chủ và van động mạch phổi",
+        "Máu chảy từ tĩnh mạch chủ vào tâm nhĩ phải",
+        "Mở van động mạch chủ khi tâm thất trái co"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tiếng T1 ('bùm') trầm và dài hơn, phát sinh khi van nhĩ–thất (hai lá và ba lá) đóng kín lúc đầu thì tâm thu để ngăn máu trào ngược lên nhĩ. Tiếng T2 ('tặc') do đóng van tổ chim.",
+      "memoryTip": "T1 = đóng van Nhĩ–Thất (Phải Ba – Trái Hai); T2 = đóng van Tổ chim (ĐMC – ĐMP)."
+    },
+    {
+      "id": "q5",
+      "systemId": "circulatory",
+      "organId": "coronary-vessels",
+      "question": "Hệ động mạch vành tưới máu nuôi cơ tim mạnh nhất vào thời kỳ nào của chu chuyển tim?",
+      "options": [
+        "Thì tâm thu đẳng tích",
+        "Thì tâm thu tống máu nhanh",
+        "Thì tâm trương khi cơ tim giãn ra",
+        "Chỉ tưới máu khi nhịp tim trên 100 lần/phút"
+      ],
+      "correctIndex": 2,
+      "explanation": "Trong thì tâm thu, khối cơ tim co bóp mạnh làm ép xẹp các nhánh mạch vành xuyên thành. Khi cơ tim giãn ở thì tâm trương, áp lực thành giảm giúp máu từ gốc động mạch chủ đổ vào mạch vành thuận lợi nhất.",
+      "memoryTip": "Cơ tim làm việc lúc tâm thu và 'ăn' (tưới máu mạch vành) chủ yếu lúc tâm trương."
+    },
+    {
+      "id": "q6",
+      "systemId": "circulatory",
+      "organId": "capillaries",
+      "question": "Đặc điểm cấu tạo nào của mao mạch giúp tối ưu hóa quá trình trao đổi khí và chất dinh dưỡng?",
+      "options": [
+        "Thành dày có nhiều lớp cơ trơn co bóp mạnh",
+        "Có hệ thống van một chiều dày đặc dọc theo lòng mạch",
+        "Thành chỉ gồm một lớp tế bào nội mô mỏng và tổng tiết diện lớn làm máu chảy chậm",
+        "Áp suất máu cao nhất trong toàn bộ hệ tuần hoàn"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mao mạch có thành cực mỏng (1 lớp nội mô + màng đáy) rút ngắn quãng đường khuếch tán, đồng thời tổng tiết diện mạng mao mạch rất lớn khiến vận tốc dòng máu giảm thấp nhất, đủ thời gian trao đổi chất.",
+      "memoryTip": "Thành mỏng nhất + Dòng chảy chậm nhất = Trao đổi chất hiệu quả nhất."
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-1",
+      "organId": "heart",
+      "content": "Mốc nghe mỏm tim: khoang liên sườn V đường trung đòn trái. Nhớ phân biệt thành thất trái dày hơn thất phải.",
+      "updatedAt": "2026-12-10T09:30:00Z"
+    }
+  ]
+}

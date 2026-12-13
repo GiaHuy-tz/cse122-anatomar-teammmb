@@ -1,0 +1,20 @@
+{
+  "name": "cse122-anatomar-team03",
+  "version": "1.0.0",
+  "description": "AnatomAR — Website hỗ trợ dạy và học giải phẫu trực quan (CSE122 - Nhóm 03)",
+  "private": true,
+  "scripts": {
+    "api": "npx json-server --watch data/db.json --port 3000",
+    "serve": "npx http-server . -p 5500 -c-1",
+    "serve:ps": "powershell -ExecutionPolicy Bypass -File scripts/serve.ps1"
+  },
+  "keywords": [
+    "cse122",
+    "anatomar",
+    "anatomy",
+    "svg",
+    "medical-education"
+  ],
+  "author": "Hoàng Huy (SV3) - Nhóm 03 CSE122",
+  "license": "MIT"
+}

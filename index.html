@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnatomAR · CSE122 Nhóm 03</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <style>
+    .portal {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 16px 56px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #072e29 0%, #0e7c6b 100%);
+      color: #fff;
+      padding: 28px 24px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 8px 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+    }
+    .hero p {
+      margin: 0 0 18px;
+      color: #d6efe9;
+      max-width: 680px;
+    }
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .meta-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .meta-list li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#portalMain">Tới nội dung chính</a>
+  <main class="portal" id="portalMain">
+    <section class="hero">
+      <span class="badge" style="background:rgba(255,255,255,0.16);color:#fff">CSE122 · TASK-01 · Nhóm 03</span>
+      <h1>AnatomAR — Học giải phẫu trực quan</h1>
+      <p>Khung mã nguồn chuẩn §20 kèm lát cắt dọc màn hình <strong>Học theo hệ cơ quan (Hệ tuần hoàn — 8 cơ quan chính)</strong> chạy thật với <code>data/db.json</code>, sơ đồ SVG tô sáng tương tác, tooltip vị trí/chức năng và trắc nghiệm nhanh kèm giải thích.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" style="background:#ff7a59;color:#fff" href="pages/student-system-view.html">Mở trang Học theo hệ cơ quan →</a>
+        <a class="btn" style="background:rgba(255,255,255,0.14);color:#fff" href="data/db.json" target="_blank" rel="noopener">Xem data/db.json</a>
+      </div>
+    </section>
+
+    <div class="portal-grid">
+      <article class="card card-body">
+        <h2 class="card-title" style="margin-bottom:8px">Lát cắt dọc TASK-01</h2>
+        <ul class="meta-list">
+          <li><strong>Phụ trách:</strong> Hoàng Huy (SV3)</li>
+          <li><strong>Nhánh:</strong> <code>feature/task-01-repo-cse122-anatomar-team03-nhanh</code></li>
+          <li><strong>Hệ cơ quan mẫu:</strong> Hệ tuần hoàn (8 cơ quan chính)</li>
+          <li><strong>Trạng thái:</strong> Đủ 3 trạng thái Tải / Rỗng / Lỗi</li>
+        </ul>
+      </article>
+
+      <article class="card card-body">
+        <h2 class="card-title" style="margin-bottom:8px">Tính năng trực quan Y1</h2>
+        <ul class="meta-list">
+          <li>Sơ đồ SVG Hệ tuần hoàn tô sáng 8 cơ quan &amp; phóng to/thu nhỏ</li>
+          <li>Tooltip mô tả vị trí, chức năng, loại máu &amp; mẹo nhớ lâm sàng</li>
+          <li>Trắc nghiệm nhanh 6 câu kèm giải thích giải phẫu tức thì</li>
+          <li>Responsive tới 360px &amp; điều hướng bàn phím (a11y)</li>
+        </ul>
+      </article>
+
+      <article class="card card-body">
+        <h2 class="card-title" style="margin-bottom:8px">Chạy nhanh cục bộ</h2>
+        <ul class="meta-list">
+          <li>PowerShell (không cần Node): <code>.\scripts\serve.ps1</code></li>
+          <li>Hoặc VS Code Live Server mở <code>index.html</code></li>
+          <li>Hoặc Mock REST API: <code>npx json-server --watch data/db.json --port 3000</code></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
